@@ -339,6 +339,137 @@
       "news": "Nieuws"
     }
   },
+  "tokenizedFund": {
+    "metadata": {
+      "title": "Getokeniseerde geldmarktfondsen op Solana",
+      "description": "Ontdek hoe een getokeniseerd geldmarktfonds werkt op Solana: een toegestane lijst, een overdrachtslimiet, compliance-acties met timelock en een pauzeschakelaar, allemaal afgedwongen door programma's. Draai het fonds daarna in je browser.",
+      "demoTitle": "Demo van getokeniseerd fonds",
+      "demoDescription": "Draai een getokeniseerd geldmarktfonds in je browser: een toegestane lijst, een overdrachtslimiet, compliance-acties met timelock en een pauzeschakelaar, allemaal afgedwongen door Solana-programma's."
+    },
+    "hero": {
+      "eyebrow": "Getokeniseerde geldmarktfondsen op Solana",
+      "title": "Fondsaandelen onchain.",
+      "titleAccent": "Compliance ingebouwd in het token.",
+      "description": "Wie een aandeel mag houden, hoeveel er mag worden verplaatst en wie kan ingrijpen zijn regels die het token zelf afdwingt, bij elke overdracht.",
+      "play": "Speel de walkthrough af",
+      "runDemo": "Start de demo"
+    },
+    "virtual": {
+      "eyebrow": "Fondswalkthrough",
+      "title": "Volg een fondsaandeel van lancering tot pauze.",
+      "description": "Deze illustratie draait lokaal in je browser. De uitgebreide demo voert dezelfde zes stappen uit op de echte programma's van het fonds en probeert onderweg elke regel te breken.",
+      "fundLabel": "Fonds MMF",
+      "statusLabel": "Virtueel · {status}",
+      "ready": "Gereed",
+      "complete": "Voltooid",
+      "inProgress": "Bezig",
+      "chooseStep": "Kies een stap",
+      "stepLabel": "Stap {step} van {total}: {title}",
+      "stepCounter": "{current} / {total}",
+      "readyTitle": "Klaar om het fonds te lanceren",
+      "readyDescription": "Geen netwerkverbinding of wallet nodig.",
+      "refused": "Regel getest: de poging om de regel te breken wordt geweigerd met {error}",
+      "start": "Starten",
+      "replay": "Opnieuw afspelen",
+      "next": "Hierna: draai het fonds op de echte programma's, in je browser.",
+      "openDemo": "Open de volledige demo",
+      "parties": {
+        "issuer": {
+          "name": "Uitgever",
+          "action": "Beheert het fonds"
+        },
+        "checker": {
+          "name": "Compliancecontroleur",
+          "action": "Keurt acties met timelock goed"
+        },
+        "investorA": {
+          "name": "Investeerder A",
+          "action": "Schrijft in op 200 MMF"
+        },
+        "investorB": {
+          "name": "Investeerder B",
+          "action": "Ontvangt overdrachten"
+        }
+      },
+      "shares": {
+        "label": "Fondsaandelen",
+        "title": "Aandelen",
+        "subtitle": "Aanbod",
+        "notLaunched": "Niet gelanceerd",
+        "launched": "Gelanceerd, nog geen aandelen",
+        "live": "Live",
+        "paused": "Gepauzeerd",
+        "treasury": "Treasury {amount}",
+        "foot": "Een Token-2022-mint met vijf extensies: transfer hook, permanent delegate, standaard bevroren, pauzeerbaar en burn met toestemming."
+      },
+      "cap": {
+        "label": "Overdrachtslimiet",
+        "title": "Overdrachtslimiet",
+        "none": "Nog geen overdrachten",
+        "refused": "Overdracht boven de limiet geweigerd",
+        "reset": "Venster gereset tijdens de vertraging van 24 uur",
+        "sent": "Verzonden in dit venster",
+        "window": "Venster van 1 uur",
+        "foot": "Token-2022 roept de transfer hook aan bij elke overdracht. Geforceerde overdrachten door de permanent delegate omzeilen de limiet."
+      },
+      "steps": {
+        "launch": {
+          "title": "Lanceer het fonds",
+          "detail": "De uitgever maakt de aandelen-mint aan met de vijf extensies, de rollen, de overdrachtslimiet en een toegestane lijst."
+        },
+        "onboard": {
+          "title": "Investeerders onboarden",
+          "detail": "Elke wallet wordt aan de toegestane lijst toegevoegd. Het token account begint bevroren en wordt pas ontdooid omdat de wallet op de lijst staat."
+        },
+        "subscribe": {
+          "title": "Aandelen uitgeven",
+          "detail": "De uitgever mint 200 MMF naar Investeerder A. Een wallet die nooit is toegelaten, kan geen aandelen ontvangen."
+        },
+        "transfer": {
+          "title": "Overdracht binnen de limiet",
+          "detail": "Investeerder A stuurt 60 MMF naar Investeerder B. Nog eens 50 sturen in hetzelfde uur zou de limiet van 100 MMF overschrijden."
+        },
+        "enforce": {
+          "title": "Compliance-actie met timelock",
+          "detail": "De uitgever stelt voor 120 MMF van Investeerder A naar de treasury te verplaatsen en de controleur keurt dit goed. De actie kan pas na een vertraging van 24 uur worden uitgevoerd."
+        },
+        "pause": {
+          "title": "Pauzeren en hervatten",
+          "detail": "De uitgever pauzeert het fonds. Alle overdrachten, mints en burns stoppen totdat het fonds wordt hervat."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "Hoe het werkt",
+      "token": {
+        "title": "Leg de regels vast in het token",
+        "description": "Het aandeel is een Token-2022-mint. De extensies worden bij elke overdracht uitgevoerd, zodat een regel geldt in elke wallet, beurs of elk programma dat het aandeel aanraakt."
+      },
+      "onboarding": {
+        "title": "Bepaal wie het mag houden",
+        "description": "Token accounts beginnen bevroren. Alleen een wallet op de toegestane lijst van het fonds kan worden ontdooid, zodat aandelen nooit terechtkomen bij een investeerder die niet is toegelaten."
+      },
+      "compliance": {
+        "title": "Houd de controle, met waarborgen",
+        "description": "De uitgever kan het fonds direct pauzeren. Aandelen van een investeerder verplaatsen of verbranden vereist een tweede goedkeurder en een wachttijd."
+      }
+    },
+    "developers": {
+      "eyebrow": "Voor developers",
+      "title": "Bouw een fonds met de referentieprogramma's.",
+      "guideLabel": "Gids voor getokeniseerde fondsen",
+      "openSource": "Open source",
+      "description": "Twee Anchor-programma's geven de aandelen uit en meten overdrachten, naast Token ACL voor de toegestane lijst. Ze zijn een educatieve referentie van Solana Enterprise Training en zijn niet geaudit.",
+      "cta": "Lees de gids voor getokeniseerde fondsen",
+      "github": "Bekijk de broncode op GitHub"
+    },
+    "cta": {
+      "eyebrow": "Draait in je browser · Geen wallet nodig",
+      "title": "Breek elke regel. Zie hoe de programma's weigeren.",
+      "runDemo": "Start de demo",
+      "rwa": "Real-world assets op Solana"
+    }
+  },
   "dataDashboard": {
     "metadata": {
       "title": "Solana Data",
@@ -368,7 +499,17 @@
       "rpcTimeframeLabel": "Tijdsbestek",
       "providersLabel": "Aanbieders",
       "otherProviders": "Overige",
-      "otherProvidersAriaLabel": "Andere providers"
+      "otherProvidersAriaLabel": "Andere providers",
+      "grpcRegionAriaLabel": "Regio van gRPC-subscriber",
+      "grpcAllRegions": "Alle regio's",
+      "grpcCloudProviderLabel": "Cloudprovider",
+      "grpcCloudProviderAriaLabel": "Cloudprovider van gRPC-subscriber",
+      "grpcAllCloudProviders": "Alle providers",
+      "grpcAllSlotStatuses": "Alle slot-statussen",
+      "grpcStreamAriaLabel": "gRPC-stream",
+      "grpcStreamLabel": "Stream",
+      "grpcCommitmentAriaLabel": "gRPC-commitment",
+      "grpcCommitmentLabel": "Commitment"
     },
     "tabs": {
       "overview": {
@@ -406,6 +547,10 @@
         "label": "Tx-verzenders",
         "description": "Transactievolume, fooien en vergoedingseconomie bij Solana-transactieverzenders.",
         "clarification": "Transacties vertegenwoordigen activiteit met een positieve fooi tijdens het geselecteerde tijdsbestek."
+      },
+      "grpc": {
+        "label": "gRPC",
+        "description": "Streaminglatentie, missedpercentage en downtime voor Solana gRPC-providers, naast elkaar gemeten vanaf dezelfde subscriberhosts."
       }
     },
     "summaryAriaLabel": "{tab} samenvatting",
@@ -481,6 +626,85 @@
       "totalFees": "Totale vergoedingen (SOL)",
       "medianTip": "Mediaanfooi (lamports)",
       "medianFee": "Mediaanvergoeding (lamports)"
+    },
+    "grpcExperience": {
+      "overviewAriaLabel": "Overzicht gRPC-providers",
+      "title": "Providersoverzicht",
+      "description": "Lag wordt gemeten ten opzichte van de eerste levering van elk event bij alle aanbieders. Selecteer rijen in de tabel om ze aan de trendgrafiek toe te voegen.",
+      "selectedCount": "{selected} van {total} aanbieders geselecteerd",
+      "loading": "Laden…",
+      "tableCaption": "gRPC-latentie van aanbieders voor de geselecteerde regio en het geselecteerde tijdsbestek",
+      "tableScope": "Laatste {timeframe} · latentie in ms · lager is beter",
+      "rankingNote": "Standaard sorteren we aanbieders op missrate en daarna op gemiddelde lag. Selecteer een kolomkop om alleen op die kolom te sorteren.",
+      "missRate": "Missrate",
+      "avgLag": "Gem. lag",
+      "columns": {
+        "trend": "P50-lag in elk tijdsinterval binnen het geselecteerde tijdsbestek. Hiaten betekenen dat er geen waarnemingen zijn.",
+        "missRate": "Aandeel updates dat de aanbieder niet binnen 5 seconden na de eerste aanbieder heeft geleverd: gemist ÷ (geleverd + gemist). Latere leveringen tellen nog steeds als gemist. Updates die zijn verzonden terwijl de aanbieder niet verbonden was, zijn uitgesloten; die missers zie je terug onder Herverbindingen en, als ze als storing gelden, onder Downtime. Lager is beter.",
+        "avg": "Gemiddeld aantal milliseconden dat elke geleverde update later binnenkwam dan bij de eerste aanbieder die hem leverde. Gemiste updates zijn niet meegeteld. Lager is beter.",
+        "p50": "Mediane lag: de helft van de geleverde updates kwam binnen zoveel milliseconden na de eerste aanbieder aan. Lager is beter.",
+        "p95": "95% van de geleverde updates kwam binnen zoveel milliseconden na de eerste aanbieder aan. Laat zien hoe ver de tragere leveringen achterlopen. Lager is beter.",
+        "p99": "99% van de geleverde updates kwam binnen zoveel milliseconden na de eerste aanbieder aan. Slechts 1 op de 100 leveringen was trager. Lager is beter.",
+        "downtime": "Totale storingstijd in het geselecteerde tijdsbestek, opgeteld over de geselecteerde streams en regio's. Een verbreking telt volledig mee, tenzij de stream bij de eerste herverbindingspoging binnen 10 seconden na het wegvallen weer terug is; die snelle herstelmomenten tellen alleen als herverbindingen. Onderbrekingen veroorzaakt door de eigen subscriber van de benchmark zijn uitgesloten.",
+        "reconnects": "Geslaagde heraanmeldingen nadat de aanbieder de stream had verbroken. Eerste verbindingen en onderbrekingen veroorzaakt door de eigen subscriber van de benchmark zijn uitgesloten."
+      },
+      "missRateChartTitle": "Missrate in de tijd",
+      "missRateChartCaption": "Lager is beter",
+      "missRateChartDescription": "Aandeel updates dat elke geselecteerde aanbieder in elk tijdsinterval heeft gemist. Een update geldt als gemist wanneer hij meer dan 5 seconden na de eerste aanbieder binnenkomt, of helemaal niet. Updates die zijn verzonden terwijl een aanbieder niet verbonden was, zijn uitgesloten en hiaten betekenen dat er geen waarnemingen zijn.",
+      "downtime": "Downtime",
+      "reconnects": "Herverbindingen",
+      "trend": "P50-trend",
+      "chartTitle": "{percentile}-lag t.o.v. ideale aanbieder",
+      "chartDescription": "Milliseconden dat elke aanbieder achterloopt op de eerste levering van hetzelfde event. Kies het gemiddelde of een percentiel om de geselecteerde aanbieders te vergelijken.",
+      "chartCaption": "Lager is beter · 0,0 = als eerste aangekomen",
+      "percentileLabel": "Grafiekmetriek",
+      "chartDetails": "Grafiekdetails",
+      "uptime": "Uptime",
+      "uptimeChartTitle": "Uptime-tijdlijn",
+      "uptimeChartDescription": "Groene intervallen hebben geen geregistreerde downtime, rode intervallen bevatten een storing, amberkleurige ruiten markeren herverbindingen en grijs betekent geen waarnemingen.",
+      "uptimeObserved": "Geen geregistreerde downtime",
+      "uptimeOutage": "Storing geregistreerd",
+      "uptimeUnknown": "Geen waarnemingen",
+      "uptimeReconnect": "Herverbinding",
+      "uptimeReconnectCount": "{count, plural, one {# herverbinding} other {# herverbindingen}}",
+      "uptimeRecordedDowntime": "Geregistreerde downtime: {duration}, opgeteld over de geselecteerde streams en regio's. Een verbreking telt mee, tenzij de stream bij de eerste herverbindingspoging binnen 10 seconden na het wegvallen weer terug is.",
+      "uptimeInspect": "Beweeg de muis over een interval of herverbindingsmarkering, of selecteer deze, om de tijd en details te zien.",
+      "reconnectEvent": "{provider} · {count, plural, one {# herverbinding} other {# herverbindingen}}",
+      "chartAriaLabel": "{percentile}-streaminglag voor geselecteerde aanbieders in {region}",
+      "emptyComparison": "Selecteer minstens één aanbieder in de tabel om de latentietrend te zien.",
+      "methodology": {
+        "title": "Hoe we meten",
+        "purpose": "Deze benchmark vergelijkt hoe volledig en hoe snel gRPC-aanbieders dezelfde Solana-updates streamen.",
+        "setup": {
+          "title": "Hetzelfde abonnement",
+          "body": "Benchmarkhosts in elke regio en cloud abonneren zich tegelijk op alle aanbieders, met dezelfde stream en hetzelfde commitment."
+        },
+        "slots": {
+          "title": "Slot-updates",
+          "body": "De enkele slot-stream van elke aanbieder zendt elke status uit. Shred- en uitvoeringsupdates (FirstShredReceived, CreatedBank, Completed, Processed en Dead) tellen mee onder Processed; Confirmed en Finalized tellen mee onder Finalized."
+        },
+        "lag": {
+          "title": "Lag",
+          "body": "Milliseconden nadat de eerste aanbieder dezelfde update heeft geleverd. De snelste aanbieder registreert 0 ms, dus lag is relatief en geen netwerklatentie."
+        },
+        "missRate": {
+          "title": "Missrate",
+          "body": "Aandeel updates dat een aanbieder niet binnen 5 seconden na de eerste aanbieder heeft geleverd. Latere leveringen tellen nog steeds als gemist. Updates die zijn verzonden terwijl een aanbieder de verbinding had verloren, worden uitgesloten."
+        },
+        "ranking": {
+          "title": "Rangschikking",
+          "body": "Standaard sorteren we eerst op mispercentage en daarna op gemiddelde vertraging, zodat een snelle stream die updates mist lager komt te staan dan een stream die alles aflevert."
+        },
+        "availability": {
+          "title": "Downtime en herverbindingen",
+          "body": "Elke verbroken verbinding telt volledig mee als downtime, tenzij de stream binnen 10 seconden na het wegvallen bij de eerste herverbindingspoging weer terug is. Die snelle herstelmomenten tellen alleen als herverbindingen."
+        },
+        "freshness": {
+          "title": "Actualiteit van data",
+          "body": "Resultaten worden per minuut geaggregeerd en alleen volledige minuten worden gepubliceerd. Het dashboard wordt elke minuut vernieuwd."
+        },
+        "limits": "De cijfers weerspiegelen de netwerkpaden van de benchmarkhosts. Gebruik ze om aanbieders te vergelijken, niet om je eigen latentie te voorspellen."
+      }
     },
     "senderExperience": {
       "overviewAriaLabel": "Overzicht van transactieverzendproviders",
@@ -607,7 +831,8 @@
       "addRpcProvider": "Voeg uw RPC toe",
       "source": "Gegevensaggregator",
       "backfillRequests": "Aanvragen voor terugvulling",
-      "backfillCadence": "Terugvulling wordt maandelijks ondersteund op de 1e."
+      "backfillCadence": "Terugvulling wordt maandelijks ondersteund op de 1e.",
+      "grpcRefreshCadence": "gRPC-statistieken worden elke minuut vernieuwd op basis van voltooide minuten"
     },
     "errors": {
       "title": "Gegevens niet beschikbaar",
@@ -757,7 +982,10 @@
         "title": "Gemiddelde TPS"
       },
       "dex-volume": {
-        "title": "DEX Volume"
+        "title": "Gefilterd DEX-volume"
+      },
+      "unfiltered-dex-volume": {
+        "title": "Ongefilterd DEX-volume"
       },
       "dex-transactions": {
         "title": "DEX Transacties"
@@ -2482,10 +2710,10 @@
     },
     "products": {
       "metaTitle": "Solana-producten",
-      "metaDescription": "Vind Solana Developer Platform, Pay.sh, Solana Data, Tokens API, x402, Agent Registry, Skills, Actions and blinks, Solana Pay, Kora, RPC-providers en documentatie.",
+      "metaDescription": "Vind Solana Developer Platform, Pay.sh, Solana Data, Tokens API, x402, Agent Registry, Skills, Solana Pay, Kora, RPC-providers en documentatie.",
       "eyebrow": "Producten",
       "title": "Vind Solana-producten en -tools om mee te bouwen",
-      "description": "Verken API's, dataproducten, agent-tools, betalingen, transactielinks, commerciële tools en documentatie voor het bouwen op Solana.",
+      "description": "Verken API's, dataproducten, agent-tools, betalingen, commerciële tools en documentatie voor het bouwen op Solana.",
       "primaryCta": {
         "title": "Solana Developer Platform"
       },
@@ -2529,7 +2757,7 @@
           },
           {
             "title": "Transactielaag",
-            "description": "Actions, blinks, Solana Pay, Kora en tokendocumentatie helpen bij het opzetten van gebruikersgerichte transactiestromen."
+            "description": "Solana Pay, Kora en tokendocumentatie helpen bij het opzetten van gebruikersgerichte transactiestromen."
           }
         ]
       },
@@ -2572,10 +2800,10 @@
           ]
         },
         {
-          "eyebrow": "Gebruikersacties",
-          "title": "Maak transactielinks en afrekenflows.",
-          "description": "Actions en blinks maken transacties deelbaar. Solana Pay en Kora ondersteunen het afrekenen.",
-          "cta": "Verken acties",
+          "eyebrow": "Betalingen",
+          "title": "Bouw checkout- en betalingsstromen.",
+          "description": "Solana Pay en Kora ondersteunen het afrekenen en webbetalingen.",
+          "cta": "Ontdek Solana Pay",
           "links": [
             {
               "title": "Solana Pay"
@@ -2614,7 +2842,7 @@
       "sections": [
         {
           "title": "Platforms en tools",
-          "description": "Producten voor financiële API's, agents, AI-tools en transactielinks.",
+          "description": "Producten voor financiële API's, agents en AI-tools.",
           "links": [
             {
               "title": "Solana Developer Platform",
@@ -2626,15 +2854,15 @@
             },
             {
               "title": "Agent Registry",
-              "description": "Onchain identiteits- en vertrouwenstools voor AI-agenten."
+              "description": "Onchain identiteits- en vertrouwenstools voor AI-agents."
             },
             {
               "title": "Skills",
-              "description": "Kant-en-klare informatie voor AI-agenten die bouwen op Solana."
+              "description": "Direct bruikbare informatie voor AI-agents die op Solana bouwen."
             },
             {
-              "title": "Agents and AI",
-              "description": "AI-tools, agent-kits en voorbeelden."
+              "title": "Agents en AI",
+              "description": "AI-tools, agentkits en voorbeelden."
             }
           ]
         },
@@ -4655,7 +4883,7 @@
       },
       "oneClickCommerce": {
         "headline": "Handel met één klik",
-        "body": "<p>Krijg toegang tot nieuwe vormen van handel, of je nu het meest actief bent online of IRL. Solana-wallets maken interacties met één klik mogelijk via QR-codes of links, zonder tussenkomst van apps van derden.</p>\n<ul>\n  <li><a href=\"/developers/docs/tools/solana-pay\" rel=\"noopener noreferrer\" target=\"_blank\">Solana Pay</a> is een open betalingsframework dat directe transacties, bijna nul kosten en toegang tot miljoenen handelaren en consumenten wereldwijd biedt via Shopify.</li>\n  <li><a href=\"https://solana.com/solutions/actions\" rel=\"noopener noreferrer\" target=\"_blank\">Solana Actions en Blinks</a> laten je elke onchain-transactie omzetten in een link die overal op internet gedeeld kan worden.&nbsp;</li>\n</ul>\n<p><br /></p>\n"
+        "body": "<p>Krijg toegang tot nieuwe vormen van handel, of je nu het meest actief bent online of IRL. Solana-wallets maken interacties met één klik mogelijk via QR-codes of links, zonder tussenkomst van apps van derden.</p>\n<ul>\n  <li><a href=\"/developers/docs/tools/solana-pay\" rel=\"noopener noreferrer\" target=\"_blank\">Solana Pay</a> is een open betalingsframework dat directe transacties, bijna nul kosten en toegang tot miljoenen handelaren en consumenten wereldwijd biedt via Shopify.</li>\n</ul>\n<p><br /></p>\n"
       },
       "feelessTransactions": {
         "headline": "Transacties zonder kosten",
@@ -7110,6 +7338,10 @@
         "title": "Treasuries and funds",
         "description": "BUIDL, BENJI, WisdomTree funds, Libre/Hamilton Lane, Etherfuse Stablebonds, and Apollo ACRED are stronger issuance and AUM examples than 24h flow examples."
       },
+      "moneyMarketFunds": {
+        "title": "Geldmarktfondsen",
+        "description": "Bekijk hoe een getokeniseerd geldmarktfonds zijn eigen regels afdwingt: een allowlist, een overdrachtslimiet, compliance-acties met timelock en een pauzeschakelaar. Draai het fonds daarna in je browser."
+      },
       "marketData": {
         "title": "Asset-level market data",
         "description": "Asset-level discovery resolves canonical assets, variants, ranked markets, charts, and risk context across Solana's expanding RWA universe."
@@ -9121,8 +9353,8 @@
   },
   "index": {
     "meta": {
-      "title": "De kapitaalmarkt voor elk bezit op aarde",
-      "description": "Solana is het hoogwaardige netwerk dat kapitaalmarkten, betalingen en crypto-applicaties op internet mogelijk maakt. Snel. Gedecentraliseerd. Schaalbaar. Energie-efficiënt. Solana kan duizenden transacties per seconde verwerken."
+      "title": "Solana | Blockchain voor betalingen en kapitaalmarkten",
+      "description": "Solana is een openbare blockchain voor betalingen, handel en getokeniseerde assets. Verken het ecosysteem, vind een wallet of gebruik de ontwikkelaarsdocumentatie om een app te bouwen."
     },
     "hero": {
       "title": "De kapitaalmarkt \n<light>voor elk bezit op aarde.</light>",
@@ -10847,7 +11079,7 @@
   "developers-migrate-hub": {
     "meta": {
       "seoTitle": "Migreren naar Solana: gidsen, partners en grants",
-      "seoDescription": "Port je project van Ethereum, Cosmos of een andere chain naar Solana met migratiegidsen, ecosysteempartners en technische migratiegrants."
+      "seoDescription": "Port je project van Ethereum, Cosmos, Starknet of een andere chain naar Solana met migratiegidsen, ecosysteempartners en technische migratiegrants."
     },
     "hero": {
       "eyebrow": "Migreren naar Solana",
@@ -10857,13 +11089,56 @@
       "startMigrating": "Starten met migreren",
       "getMatched": "Vertel ons over je lancering"
     },
+    "why": {
+      "eyebrow": "Waarom Solana",
+      "headline": "Waarom teams naar Solana migreren",
+      "body": "Je token, gebruikers en liquiditeit op één netwerk, zonder bruggen ertussen.",
+      "stats": {
+        "dexVolume": "aan spot-DEX-volume in de afgelopen 12 maanden",
+        "stablecoinSupply": "aan circulerende stablecoins",
+        "tokenizedAssets": "aan getokeniseerde real-world assets",
+        "dailySigners": "dagelijks actieve ondertekenaars, gemiddelde over 30 dagen"
+      },
+      "reasons": {
+        "liquidity": {
+          "title": "Liquiditeit vanaf dag één",
+          "body": "Aggregators routeren trades via alle grote DEX's, zodat je token vanaf de lancering verhandeld wordt.",
+          "link": "Bekijk DeFi-data"
+        },
+        "oneNetwork": {
+          "title": "Eén netwerk, geen bruggen",
+          "body": "Programma's delen één state en roepen elkaar aan in één transactie.",
+          "link": "Hoe programma's elkaar aanroepen"
+        },
+        "community": {
+          "title": "Een community die blijft opleveren",
+          "body": "Kernteams en bouwers blijven het netwerk verbeteren. In 2026 kwamen er blokken van 200 ms, 66% meer blokcapaciteit en transacties van 4 KB.",
+          "link": "Vind je lokale community"
+        },
+        "postQuantum": {
+          "title": "Klaar voor post-quantum",
+          "body": "Post-quantum-vaults beschermen op mainnet al fondsen. Kernontwikkelaars streven naar post-quantum-beveiliging van assets in het hele protocol uiterlijk 31 maart 2027.",
+          "link": "Lees de roadmap"
+        },
+        "performance": {
+          "title": "Snelle blokken, 100% uptime",
+          "body": "100% uptime sinds februari 2024, en Alpenglow streeft naar finaliteit in 150 ms.",
+          "link": "Lees over Alpenglow"
+        },
+        "clients": {
+          "title": "Gedecentraliseerd door ontwerp",
+          "body": "Honderden validators wereldwijd draaien meerdere onafhankelijke clients, waaronder Agave en Firedancer, wat het risico verkleint dat één bug het netwerk stillegt.",
+          "link": "Bekijk de validators"
+        }
+      }
+    },
     "howItWorks": {
       "eyebrow": "Hoe het werkt",
       "headline": "Migreer zelf of met een partner",
       "body": "Port je code zelf met gidsen en AI-tools, of werk samen met een migratiepartner. Laat het ons in beide gevallen vóór mainnet weten, dan helpen we je om je lancering aan te kondigen.",
       "diy": {
         "title": "Doe het zelf",
-        "body": "Port je code met gidsen voor EVM- en Cosmos-ontwikkelaars en geef je coding agent actuele Solana-kennis met de Solana Developer MCP en agent skills.",
+        "body": "Port je code met gidsen voor EVM-, Cosmos- en Starknet-ontwikkelaars en geef je coding agent actuele Solana-kennis met de Solana Developer MCP en agent skills.",
         "guides": "Kies je chain",
         "mcp": "Solana Developer MCP",
         "skills": "Solana AI Agent Skills"
@@ -10894,6 +11169,11 @@
         "title": "Cosmos",
         "body": "Port CosmWasm-contracts naar Solana-programma's, of verplaats een Cosmos SDK-appchain door deze te stoppen of via IBC te bridgen.",
         "cta": "Bekijk Cosmos-gidsen"
+      },
+      "starknet": {
+        "title": "Starknet",
+        "body": "Port Cairo-contracts naar Anchor en koppel Starknet-accounts, privacyfuncties en cryptografie aan Solana.",
+        "cta": "Bekijk Starknet-gidsen"
       }
     },
     "partners": {
@@ -11036,7 +11316,7 @@
         },
         {
           "question": "Welke chains behandelen de gidsen?",
-          "answer": "Ethereum en andere EVM-chains, CosmWasm en Cosmos-appchains."
+          "answer": "Ethereum en andere EVM-chains, CosmWasm, Cosmos-appchains en Starknet."
         },
         {
           "question": "Mijn app gebruikt een embedded wallet-provider. Werkt dat op Solana?",

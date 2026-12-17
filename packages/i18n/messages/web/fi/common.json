@@ -339,6 +339,137 @@
       "news": "Uutiset"
     }
   },
+  "tokenizedFund": {
+    "metadata": {
+      "title": "Tokenisoidut rahamarkkinarahastot Solanassa",
+      "description": "Katso, miten tokenisoitu rahamarkkinarahasto toimii Solanassa: sallittujen lista, siirtoraja, aikalukitut vaatimustenmukaisuustoimet ja keskeytyskytkin, joista jokaista valvovat ohjelmat. Aja sen jälkeen rahasto selaimessasi.",
+      "demoTitle": "Tokenisoidun rahaston demo",
+      "demoDescription": "Aja tokenisoitua rahamarkkinarahastoa selaimessasi: sallittujen lista, siirtoraja, aikalukitut vaatimustenmukaisuustoimet ja keskeytyskytkin, joista jokaista valvovat Solana-ohjelmat."
+    },
+    "hero": {
+      "eyebrow": "Tokenisoidut rahamarkkinarahastot Solanassa",
+      "title": "Rahasto-osuudet ketjussa.",
+      "titleAccent": "Vaatimustenmukaisuus rakennettu tokeniin.",
+      "description": "Se, kuka voi omistaa osuuden, kuinka paljon voi siirtyä ja kuka voi puuttua asioihin, ovat sääntöjä, joita token itse valvoo jokaisessa siirrossa.",
+      "play": "Toista opastus",
+      "runDemo": "Suorita demo"
+    },
+    "virtual": {
+      "eyebrow": "Rahaston opastus",
+      "title": "Seuraa rahasto-osuuden polkua lanseerauksesta keskeytykseen.",
+      "description": "Tämä havainnollistus toimii vain selaimessasi. Syvällisempi demo suorittaa samat kuusi vaihetta rahaston oikeilla ohjelmilla ja yrittää rikkoa jokaisen säännön matkan varrella.",
+      "fundLabel": "Rahasto MMF",
+      "statusLabel": "Virtuaalinen · {status}",
+      "ready": "Valmis",
+      "complete": "Suoritettu",
+      "inProgress": "Käynnissä",
+      "chooseStep": "Valitse vaihe",
+      "stepLabel": "Vaihe {step}/{total}: {title}",
+      "stepCounter": "{current} / {total}",
+      "readyTitle": "Valmis lanseeraamaan rahaston",
+      "readyDescription": "Verkkoyhteyttä tai lompakkoa ei tarvita.",
+      "refused": "Sääntö testattu: sen rikkomisyritys hylätään virheellä {error}",
+      "start": "Aloita",
+      "replay": "Toista uudelleen",
+      "next": "Seuraavaksi: aja rahastoa sen oikeilla ohjelmilla selaimessasi.",
+      "openDemo": "Avaa täysi demo",
+      "parties": {
+        "issuer": {
+          "name": "Liikkeeseenlaskija",
+          "action": "Hallinnoi rahastoa"
+        },
+        "checker": {
+          "name": "Vaatimustenmukaisuuden tarkastaja",
+          "action": "Hyväksyy aikalukitut toimet"
+        },
+        "investorA": {
+          "name": "Sijoittaja A",
+          "action": "Merkitsee 200 MMF:ää"
+        },
+        "investorB": {
+          "name": "Sijoittaja B",
+          "action": "Vastaanottaa siirtoja"
+        }
+      },
+      "shares": {
+        "label": "Rahasto-osuudet",
+        "title": "Osuudet",
+        "subtitle": "Kokonaismäärä",
+        "notLaunched": "Ei lanseerattu",
+        "launched": "Lanseerattu, ei vielä osuuksia",
+        "live": "Aktiivinen",
+        "paused": "Keskeytetty",
+        "treasury": "Kassa {amount}",
+        "foot": "Token-2022-mint viidellä laajennuksella: transfer hook, pysyvä delegaatti, oletuksena jäädytetty, keskeytettävä ja luvanvarainen poltto."
+      },
+      "cap": {
+        "label": "Siirtoraja",
+        "title": "Siirtoraja",
+        "none": "Ei vielä siirtoja",
+        "refused": "Rajan ylittävä siirto hylätty",
+        "reset": "Ikkuna nollautui 24 tunnin viiveen aikana",
+        "sent": "Lähetetty tässä ikkunassa",
+        "window": "1 h:n ikkuna",
+        "foot": "Token-2022 kutsuu transfer hookia jokaisessa siirrossa. Pysyvän delegaatin pakkosiirrot ohittavat rajan."
+      },
+      "steps": {
+        "launch": {
+          "title": "Lanseeraa rahasto",
+          "detail": "Liikkeeseenlaskija luo osuuksien mintin viidellä laajennuksella sekä roolit, siirtorajan ja sallittujen listan."
+        },
+        "onboard": {
+          "title": "Ota sijoittajat mukaan",
+          "detail": "Jokainen lompakko lisätään sallittujen listalle. Sen token account on aluksi jäädytetty, ja se vapautetaan vain siksi, että lompakko on listalla."
+        },
+        "subscribe": {
+          "title": "Laske osuuksia liikkeeseen",
+          "detail": "Liikkeeseenlaskija mintaa 200 MMF:ää sijoittaja A:lle. Lompakko, jota ei ole otettu mukaan, ei voi vastaanottaa osuuksia."
+        },
+        "transfer": {
+          "title": "Siirto rajan puitteissa",
+          "detail": "Sijoittaja A lähettää 60 MMF:ää sijoittaja B:lle. Jos samana tuntina lähetettäisiin vielä 50, 100 MMF:n raja ylittyisi."
+        },
+        "enforce": {
+          "title": "Aikalukittu vaatimustenmukaisuustoimi",
+          "detail": "Liikkeeseenlaskija ehdottaa 120 MMF:n siirtämistä sijoittaja A:lta kassaan, ja tarkastaja hyväksyy sen. Toimi voidaan suorittaa vasta 24 tunnin viiveen jälkeen."
+        },
+        "pause": {
+          "title": "Keskeytä ja jatka",
+          "detail": "Liikkeeseenlaskija keskeyttää rahaston. Kaikki siirrot, mintaukset ja polttamiset pysähtyvät, kunnes rahasto jatkuu."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "Miten se toimii",
+      "token": {
+        "title": "Rakenna säännöt tokeniin",
+        "description": "Osuus on Token-2022-mint. Sen laajennukset suoritetaan jokaisessa siirrossa, joten sääntö pätee jokaisessa lompakossa, pörssissä tai ohjelmassa, joka käsittelee osuutta."
+      },
+      "onboarding": {
+        "title": "Rajaa, kuka voi omistaa osuuksia",
+        "description": "Token accountit ovat aluksi jäädytettyjä. Vain rahaston sallittujen listalla oleva lompakko voidaan vapauttaa, joten osuudet eivät koskaan päädy sijoittajalle, jota ei ole otettu mukaan."
+      },
+      "compliance": {
+        "title": "Säilytä kontrolli tarkistuksin",
+        "description": "Liikkeeseenlaskija voi keskeyttää rahaston heti. Sijoittajan osuuksien siirtäminen tai polttaminen vaatii toisen hyväksyjän ja odotusajan."
+      }
+    },
+    "developers": {
+      "eyebrow": "Kehittäjille",
+      "title": "Rakenna rahasto referenssiohjelmista.",
+      "guideLabel": "Tokenisoitujen rahastojen opas",
+      "openSource": "Avoin lähdekoodi",
+      "description": "Kaksi Anchor-ohjelmaa laskee osuudet liikkeeseen ja mittaa siirrot, ja sallittujen listaa varten käytössä on Token ACL. Ne ovat Solana Enterprise Trainingin opetuskäyttöön tarkoitettu referenssi, eikä niitä ole auditoitu.",
+      "cta": "Lue tokenisoitujen rahastojen opas",
+      "github": "Katso lähdekoodi GitHubissa"
+    },
+    "cta": {
+      "eyebrow": "Toimii selaimessasi · Lompakkoa ei tarvita",
+      "title": "Riko jokainen sääntö. Katso, kuinka ohjelmat kieltäytyvät.",
+      "runDemo": "Suorita demo",
+      "rwa": "Reaalimaailman omaisuuserät Solanassa"
+    }
+  },
   "dataDashboard": {
     "metadata": {
       "title": "Solana-data",
@@ -368,7 +499,17 @@
       "rpcTimeframeLabel": "Aikajakso",
       "providersLabel": "Palveluntarjoajat",
       "otherProviders": "Muut",
-      "otherProvidersAriaLabel": "Muut palveluntarjoajat"
+      "otherProvidersAriaLabel": "Muut palveluntarjoajat",
+      "grpcRegionAriaLabel": "gRPC-tilaajan alue",
+      "grpcAllRegions": "Kaikki alueet",
+      "grpcCloudProviderLabel": "Pilvipalveluntarjoaja",
+      "grpcCloudProviderAriaLabel": "gRPC-tilaajan pilvipalveluntarjoaja",
+      "grpcAllCloudProviders": "Kaikki palveluntarjoajat",
+      "grpcAllSlotStatuses": "Kaikki slot-tilat",
+      "grpcStreamAriaLabel": "gRPC-stream",
+      "grpcStreamLabel": "Stream",
+      "grpcCommitmentAriaLabel": "gRPC-commitment",
+      "grpcCommitmentLabel": "Commitment"
     },
     "tabs": {
       "overview": {
@@ -406,6 +547,10 @@
         "label": "Tx-lähettäjät",
         "description": "Transaktiomäärät, tipipalkkiot ja maksurakenne Solana-transaktiota lähettäville palveluntarjoajille.",
         "clarification": "Transaktiot edustavat toimintaa, jossa on positiivinen tipipalkkio valitun aikajakson aikana."
+      },
+      "grpc": {
+        "label": "gRPC",
+        "description": "Striimauksen viive, ohitusaste ja seisokkiaika Solanan gRPC-palveluntarjoajille, mitattuna rinnakkain samoilta tilaajaisäntiltä."
       }
     },
     "summaryAriaLabel": "{tab} yhteenveto",
@@ -481,6 +626,85 @@
       "totalFees": "Maksut yhteensä (SOL)",
       "medianTip": "Mediaani tipipalkkio (lamports)",
       "medianFee": "Mediaani maksu (lamports)"
+    },
+    "grpcExperience": {
+      "overviewAriaLabel": "gRPC-palveluntarjoajien yleiskatsaus",
+      "title": "Palveluntarjoajien yleiskatsaus",
+      "description": "Viive mitataan kunkin tapahtuman ensimmäiseen toimitukseen nähden kaikkien palveluntarjoajien kesken. Valitse taulukon rivejä lisätäksesi ne trendikaavioon.",
+      "selectedCount": "{selected} / {total} palveluntarjoajaa valittu",
+      "loading": "Ladataan…",
+      "tableCaption": "gRPC-palveluntarjoajien viive valitulla alueella ja aikajaksolla",
+      "tableScope": "Viimeiset {timeframe} · viive ms · pienempi on parempi",
+      "rankingNote": "Oletuksena lajittelemme palveluntarjoajat ohitusosuuden mukaan ja sen jälkeen keskimääräisen viiveen mukaan. Valitse sarakeotsikko, niin lajittelu tehdään vain kyseisen sarakkeen mukaan.",
+      "missRate": "Ohitusosuus",
+      "avgLag": "Keskim. viive",
+      "columns": {
+        "trend": "P50-viive kussakin aikavälissä valitulla aikajaksolla. Aukot tarkoittavat, ettei havaintoja ole.",
+        "missRate": "Niiden päivitysten osuus, joita palveluntarjoaja ei toimittanut 5 sekunnin kuluessa ensimmäisestä palveluntarjoajasta: ohi jääneet ÷ (toimitetut + ohi jääneet). Myöhemmät toimitukset lasketaan silti ohi jääneiksi. Mukaan ei lasketa päivityksiä, jotka lähetettiin palveluntarjoajan ollessa yhteydettömänä; nämä pudotukset näkyvät kohdassa Uudelleenyhdistämiset ja, jos ne täyttävät katkoksen ehdot, kohdassa Käyttökatko. Pienempi on parempi.",
+        "avg": "Keskimääräinen millisekuntimäärä, jonka kukin toimitettu päivitys saapui ensimmäisen sen toimittaneen palveluntarjoajan jälkeen. Ohi jääneitä päivityksiä ei oteta mukaan. Pienempi on parempi.",
+        "p50": "Mediaaniviive: puolet toimitetuista päivityksistä saapui tämän millisekuntimäärän sisällä ensimmäisestä palveluntarjoajasta. Pienempi on parempi.",
+        "p95": "95 % toimitetuista päivityksistä saapui tämän millisekuntimäärän sisällä ensimmäisestä palveluntarjoajasta. Näyttää, kuinka paljon hitaammat toimitukset jäävät jälkeen. Pienempi on parempi.",
+        "p99": "99 % toimitetuista päivityksistä saapui tämän millisekuntimäärän sisällä ensimmäisestä palveluntarjoajasta. Vain yksi sadasta toimituksesta oli hitaampi. Pienempi on parempi.",
+        "downtime": "Käyttökatkon kokonaisaika valitulla aikajaksolla, summattuna valittujen virtojen ja alueiden yli. Yhteyden katkeaminen lasketaan kokonaan, ellei virta palaudu 10 sekunnin kuluessa katkeamisesta ensimmäisellä uudelleenyhdistämisyrityksellä; nämä nopeat palautumiset lasketaan vain uudelleenyhdistämisinä. Vertailun oman tilaajan aiheuttamat katkokset jätetään pois.",
+        "reconnects": "Onnistuneet uudelleentilaukset sen jälkeen, kun palveluntarjoaja katkaisi virran. Ensimmäisiä yhteyksiä ja vertailun oman tilaajan aiheuttamia katkoksia ei oteta mukaan."
+      },
+      "missRateChartTitle": "Ohitusosuus ajan mittaan",
+      "missRateChartCaption": "Pienempi on parempi",
+      "missRateChartDescription": "Kunkin valitun palveluntarjoajan ohi jääneiden päivitysten osuus kussakin aikavälissä. Päivitys jää ohi, kun se saapuu yli 5 sekuntia ensimmäisen palveluntarjoajan jälkeen tai ei lainkaan. Päivityksiä, jotka lähetettiin palveluntarjoajan ollessa yhteydettömänä, ei oteta mukaan, ja aukot tarkoittavat, ettei havaintoja ole.",
+      "downtime": "Käyttökatko",
+      "reconnects": "Uudelleenyhdistämiset",
+      "trend": "P50-trendi",
+      "chartTitle": "{percentile}-viive vs. ihanteellinen palveluntarjoaja",
+      "chartDescription": "Millisekuntimäärä, jonka kukin palveluntarjoaja on jäljessä saman tapahtuman ensimmäisestä toimituksesta. Valitse keskiarvo tai persentiili vertaillaksesi valittuja palveluntarjoajia.",
+      "chartCaption": "Pienempi on parempi · 0,0 = saapui ensimmäisenä",
+      "percentileLabel": "Kaavion mittari",
+      "chartDetails": "Kaavion tiedot",
+      "uptime": "Käyttöaika",
+      "uptimeChartTitle": "Käyttöaikajana",
+      "uptimeChartDescription": "Vihreät aikavälit eivät sisällä kirjattua käyttökatkoa, punaiset aikavälit sisältävät katkoksen, keltaoranssit vinoneliöt merkitsevät uudelleenyhdistämisiä ja harmaa tarkoittaa, ettei havaintoja ole.",
+      "uptimeObserved": "Ei kirjattua käyttökatkoa",
+      "uptimeOutage": "Katkos kirjattu",
+      "uptimeUnknown": "Ei havaintoja",
+      "uptimeReconnect": "Uudelleenyhdistäminen",
+      "uptimeReconnectCount": "{count, plural, one {# uudelleenyhdistäminen} other {# uudelleenyhdistämistä}}",
+      "uptimeRecordedDowntime": "Kirjattu käyttökatko: {duration}, summattuna valittujen virtojen ja alueiden yli. Yhteyden katkeaminen lasketaan, ellei virta palaudu 10 sekunnin kuluessa katkeamisesta ensimmäisellä uudelleenyhdistämisyrityksellä.",
+      "uptimeInspect": "Näet aikavälin tai uudelleenyhdistämismerkin ajankohdan ja tiedot viemällä osoittimen sen päälle tai valitsemalla sen.",
+      "reconnectEvent": "{provider} · {count, plural, one {# uudelleenyhdistäminen} other {# uudelleenyhdistämistä}}",
+      "chartAriaLabel": "{percentile}-suoratoistoviive valituille palveluntarjoajille alueella {region}",
+      "emptyComparison": "Valitse taulukosta vähintään yksi palveluntarjoaja nähdäksesi sen viivetrendin.",
+      "methodology": {
+        "title": "Miten mittaamme",
+        "purpose": "Tämä vertailu osoittaa, kuinka täydellisesti ja kuinka nopeasti gRPC-palveluntarjoajat suoratoistavat samat Solana-päivitykset.",
+        "setup": {
+          "title": "Sama tilaus",
+          "body": "Vertailuisännät kussakin alueessa ja pilvessä tilaavat kaikki palveluntarjoajat samanaikaisesti samalla virralla ja samalla commitment-tasolla."
+        },
+        "slots": {
+          "title": "Slot-päivitykset",
+          "body": "Kunkin palveluntarjoajan yksittäinen slot-virta lähettää kaikki tilat. Shred- ja suorituspäivitykset (FirstShredReceived, CreatedBank, Completed, Processed ja Dead) lasketaan tilaan Processed; Confirmed ja Finalized lasketaan tilaan Finalized."
+        },
+        "lag": {
+          "title": "Viive",
+          "body": "Millisekuntia siitä, kun ensimmäinen palveluntarjoaja toimitti saman päivityksen. Nopein palveluntarjoaja saa arvon 0 ms, joten viive on suhteellinen eikä verkon latenssi."
+        },
+        "missRate": {
+          "title": "Ohitusosuus",
+          "body": "Osuus päivityksistä, joita palveluntarjoaja ei toimittanut 5 sekunnin kuluessa ensimmäisestä palveluntarjoajasta. Myöhemmät toimitukset lasketaan silti ohitetuiksi. Päivitykset, jotka lähetettiin palveluntarjoajan yhteyden ollessa katkennut, jätetään pois."
+        },
+        "ranking": {
+          "title": "Järjestys",
+          "body": "Oletuksena lajittelemme ensin ohitusprosentin, sitten keskimääräisen viiveen mukaan, joten nopea virta, joka pudottaa päivityksiä, sijoittuu heikommin kuin virta, joka toimittaa kaiken."
+        },
+        "availability": {
+          "title": "Käyttökatkot ja uudelleenyhteydet",
+          "body": "Jokainen yhteyden katkeaminen lasketaan käyttökatkoksi kokonaisuudessaan, ellei virta palaa 10 sekunnin kuluessa katkeamisesta ensimmäisellä uudelleenyhteysyrityksellä. Tällaiset nopeat palautumiset lasketaan vain uudelleenyhteyksiksi."
+        },
+        "freshness": {
+          "title": "Datan tuoreus",
+          "body": "Tulokset koostetaan minuuteittain, ja vain täydet minuutit julkaistaan. Kojelauta päivittyy minuutin välein."
+        },
+        "limits": "Luvut kuvastavat vertailuisäntien verkkoreittejä. Käytä niitä palveluntarjoajien vertailuun, älä oman viiveesi ennustamiseen."
+      }
     },
     "senderExperience": {
       "overviewAriaLabel": "Tapahtuman lähettäjäpalveluntarjoajan yleiskatsaus",
@@ -607,7 +831,8 @@
       "addRpcProvider": "Lisää oma RPC",
       "source": "Tietojen koontityökalu",
       "backfillRequests": "Täydennyspyynnöt",
-      "backfillCadence": "Täydennykset ovat tuettuja kuukausittain 1. päivänä."
+      "backfillCadence": "Täydennykset ovat tuettuja kuukausittain 1. päivänä.",
+      "grpcRefreshCadence": "gRPC-mittarit päivittyvät minuutin välein valmiiden minuuttien perusteella"
     },
     "errors": {
       "title": "Tiedot eivät saatavilla",
@@ -757,7 +982,10 @@
         "title": "Keskimääräinen TPS"
       },
       "dex-volume": {
-        "title": "DEX-volyymi"
+        "title": "Suodatettu DEX-volyymi"
+      },
+      "unfiltered-dex-volume": {
+        "title": "Suodattamaton DEX-volyymi"
       },
       "dex-transactions": {
         "title": "DEX-transaktiot"
@@ -2482,10 +2710,10 @@
     },
     "products": {
       "metaTitle": "Solana-tuotteet",
-      "metaDescription": "Löydä Solana Developer Platform, Pay.sh, Solana Data, Tokens API, x402, Agent Registry, Skills, Actions and blinks, Solana Pay, Kora, RPC-palveluntarjoajat ja dokumentaatio.",
+      "metaDescription": "Löydä Solana Developer Platform, Pay.sh, Solana Data, Tokens API, x402, Agent Registry, Skills, Solana Pay, Kora, RPC-palveluntarjoajat ja dokumentaatio.",
       "eyebrow": "Tuotteet",
       "title": "Löydä Solanan tuotteet ja työkalut rakentamiseen",
-      "description": "Tutustu API-rajapintoihin, datatuotteisiin, agenttityökaluihin, maksuihin, transaktiolinkkeihin, kaupankäyntityökaluihin ja Solana-kehitysdokumentaatioon.",
+      "description": "Tutustu API-rajapintoihin, datatuotteisiin, agenttityökaluihin, maksuihin, kaupankäyntityökaluihin ja Solana-kehitysdokumentaatioon.",
       "primaryCta": {
         "title": "Solana Developer Platform"
       },
@@ -2529,7 +2757,7 @@
           },
           {
             "title": "Tapahtumakerros",
-            "description": "Actionit, blinkit, Solana Pay, Kora ja tokendokumentaatio auttavat luomaan käyttäjille suunnattuja tapahtumakulkuja."
+            "description": "Solana Pay, Kora ja tokendokumentaatio auttavat luomaan käyttäjille suunnattuja tapahtumakulkuja."
           }
         ]
       },
@@ -2572,10 +2800,10 @@
           ]
         },
         {
-          "eyebrow": "Käyttäjätoiminnot",
-          "title": "Luo tapahtumalinkkejä ja kassavirtoja.",
-          "description": "Actionit ja blinkit tekevät transaktioista jaettavia. Solana Pay ja Kora tukevat kassatoimintoja.",
-          "cta": "Tutustu actioneihin",
+          "eyebrow": "Maksut",
+          "title": "Luo kassa- ja maksukulkuja.",
+          "description": "Solana Pay ja Kora tukevat kassatoimintoja ja verkkomaksuja.",
+          "cta": "Tutustu Solana Payhin",
           "links": [
             {
               "title": "Solana Pay"
@@ -2614,7 +2842,7 @@
       "sections": [
         {
           "title": "Alustat ja työkalut",
-          "description": "Tuotteet finanssi-rajapinnoille, agenteille, tekoälytyökaluille ja tapahtumalinkeille.",
+          "description": "Tuotteet finanssi-rajapinnoille, agenteille ja tekoälytyökaluille.",
           "links": [
             {
               "title": "Solana Developer Platform",
@@ -2625,16 +2853,16 @@
               "description": "Maksuresurssit ja ekosysteemityökalut verkkoon."
             },
             {
-              "title": "Agent Registry",
-              "description": "Ketjussa toimiva identiteetti- ja luottamustyökalut tekoälyagenteille."
+              "title": "Agenttirekisteri",
+              "description": "Onchain-identiteetti- ja luottamustyökalut tekoälyagenteille."
             },
             {
-              "title": "Skills",
-              "description": "Valmiit tiedot Solanalle rakentaville tekoälyagenteille."
+              "title": "Taidot",
+              "description": "Käyttövalmista tietoa Solanassa rakentaville tekoälyagenteille."
             },
             {
-              "title": "Agents and AI",
-              "description": "Tekoälytyökalut, agenttipaketit ja esimerkit."
+              "title": "Agentit ja tekoäly",
+              "description": "Tekoälytyökalut, agenttisarjat ja esimerkit."
             }
           ]
         },
@@ -4655,7 +4883,7 @@
       },
       "oneClickCommerce": {
         "headline": "Yhden klikkauksen kaupankäynti",
-        "body": "<p>Pääset käsiksi uusiin kaupankäynnin muotoihin, olit sitten aktiivisin verkossa tai tosielämässä. Solana-lompakot mahdollistavat yhden klikkauksen vuorovaikutuksen QR-koodien tai linkkien kautta ilman kolmannen osapuolen sovellusten osallistumista.</p>\n<ul>\n  <li><a href=\"/developers/docs/tools/solana-pay\" rel=\"noopener noreferrer\" target=\"_blank\">Solana Pay</a> on avoin maksujen kehys, joka tarjoaa välittömät transaktiot, lähes nollamaksut ja pääsyn miljooniin kauppiaisiin ja kuluttajiin maailmanlaajuisesti Shopifyn kautta.</li>\n  <li><a href=\"https://solana.com/solutions/actions\" rel=\"noopener noreferrer\" target=\"_blank\">Solana Actions ja Blinks</a> antavat sinun muuttaa minkä tahansa onchain-transaktion linkiksi, joka voidaan jakaa missä tahansa internetissä.&nbsp;</li>\n</ul>\n<p><br /></p>\n"
+        "body": "<p>Pääset käsiksi uusiin kaupankäynnin muotoihin, olit sitten aktiivisin verkossa tai tosielämässä. Solana-lompakot mahdollistavat yhden klikkauksen vuorovaikutuksen QR-koodien tai linkkien kautta ilman kolmannen osapuolen sovellusten osallistumista.</p>\n<ul>\n  <li><a href=\"/developers/docs/tools/solana-pay\" rel=\"noopener noreferrer\" target=\"_blank\">Solana Pay</a> on avoin maksujen kehys, joka tarjoaa välittömät transaktiot, lähes nollamaksut ja pääsyn miljooniin kauppiaisiin ja kuluttajiin maailmanlaajuisesti Shopifyn kautta.</li>\n</ul>\n<p><br /></p>\n"
       },
       "feelessTransactions": {
         "headline": "Maksuttomat transaktiot",
@@ -7110,6 +7338,10 @@
         "title": "Treasuries and funds",
         "description": "BUIDL, BENJI, WisdomTree funds, Libre/Hamilton Lane, Etherfuse Stablebonds, and Apollo ACRED are stronger issuance and AUM examples than 24h flow examples."
       },
+      "moneyMarketFunds": {
+        "title": "Rahamarkkinarahastot",
+        "description": "Katso, miten tokenisoitu rahamarkkinarahasto valvoo omia sääntöjään: sallittujen lista, siirtoraja, aikalukitut vaatimustenmukaisuustoimet ja keskeytyskytkin. Aja sitten rahastoa selaimessasi."
+      },
       "marketData": {
         "title": "Asset-level market data",
         "description": "Asset-level discovery resolves canonical assets, variants, ranked markets, charts, and risk context across Solana's expanding RWA universe."
@@ -9121,8 +9353,8 @@
   },
   "index": {
     "meta": {
-      "title": "Pääomamarkkinat jokaiselle omaisuuserälle maailmassa",
-      "description": "Solana on suorituskykyinen verkko, joka mahdollistaa internetin pääomamarkkinat, maksut ja kryptosovellukset. Nopea. Hajautettu. Skaalautuva. Energiatehokas. Solana pystyy käsittelemään tuhansia transaktioita sekunnissa."
+      "title": "Solana | Lohkoketju maksuille ja pääomamarkkinoille",
+      "description": "Solana on julkinen lohkoketju maksuille, kaupankäynnille ja tokenisoiduille omaisuuseille. Tutustu ekosysteemiin, etsi lompakko tai rakenna sovellus kehittäjädokumentaation avulla."
     },
     "hero": {
       "title": "Pääomamarkkinat \n<light>jokaiselle omaisuuserälle maailmassa.</light>",
@@ -10847,7 +11079,7 @@
   "developers-migrate-hub": {
     "meta": {
       "seoTitle": "Siirry Solanaan: oppaat, kumppanit ja apurahat",
-      "seoDescription": "Siirrä projektisi Ethereumista, Cosmoksesta tai toiselta ketjulta Solanaan siirto-oppaiden, ekosysteemikumppanien ja teknisten siirtoapurahojen avulla."
+      "seoDescription": "Siirrä projektisi Ethereumista, Cosmoksesta, Starknetista tai toiselta ketjulta Solanaan siirto-oppaiden, ekosysteemikumppanien ja teknisten siirtoapurahojen avulla."
     },
     "hero": {
       "eyebrow": "Siirry Solanaan",
@@ -10857,13 +11089,56 @@
       "startMigrating": "Aloita siirtyminen",
       "getMatched": "Kerro meille lanseerauksestasi"
     },
+    "why": {
+      "eyebrow": "Miksi Solana",
+      "headline": "Miksi tiimit siirtyvät Solanaan",
+      "body": "Tokenisi, käyttäjäsi ja likviditeettisi yhdessä verkossa ilman siltoja välissä.",
+      "stats": {
+        "dexVolume": "spot-DEX-volyymia viimeisten 12 kuukauden aikana",
+        "stablecoinSupply": "kiertävissä vakaakolikoissa",
+        "tokenizedAssets": "tokenisoiduissa reaalimaailman omaisuuseristä",
+        "dailySigners": "päivittäistä aktiivista allekirjoittajaa, 30 päivän keskiarvo"
+      },
+      "reasons": {
+        "liquidity": {
+          "title": "Likviditeettiä alusta alkaen",
+          "body": "Aggregaattorit reitittävät kaupat kaikkien merkittävien DEX-alustojen kautta, joten tokenisi kaupankäynti alkaa heti julkaisusta.",
+          "link": "Katso DeFi-data"
+        },
+        "oneNetwork": {
+          "title": "Yksi verkko, ei siltoja",
+          "body": "Ohjelmat jakavat yhden tilan ja kutsuvat toisiaan yhdessä transaktiossa.",
+          "link": "Miten ohjelmat kutsuvat toisiaan"
+        },
+        "community": {
+          "title": "Yhteisö, joka jatkaa julkaisemista",
+          "body": "Ydintiimit ja rakentajat parantavat verkkoa jatkuvasti. Vuonna 2026 saatiin 200 ms:n lohkot, 66 % enemmän lohkokapasiteettia ja 4 KB:n transaktiot.",
+          "link": "Löydä paikallinen yhteisösi"
+        },
+        "postQuantum": {
+          "title": "Kvanttiturvallisuuteen varautuminen",
+          "body": "Kvanttiturvalliset holvit suojaavat jo varoja mainnetissa. Ydinkehittäjät tavoittelevat omaisuuden kvanttiturvallisuutta koko protokollassa 31. maaliskuuta 2027 mennessä.",
+          "link": "Lue tiekartta"
+        },
+        "performance": {
+          "title": "Nopeat lohkot, käytettävyys 100 %",
+          "body": "Käytettävyys on ollut 100 % helmikuusta 2024 lähtien, ja Alpenglow tavoittelee finaliteettia, jonka viive on 150 ms.",
+          "link": "Lue Alpenglowsta"
+        },
+        "clients": {
+          "title": "Hajautettu jo suunnittelussa",
+          "body": "Satoja validator-solmuja ympäri maailmaa käyttää useita itsenäisiä asiakasohjelmistoja, kuten Agavea ja Firedancerta, mikä pienentää riskiä, että yksi virhe pysäyttää verkon.",
+          "link": "Katso validator-solmut"
+        }
+      }
+    },
     "howItWorks": {
       "eyebrow": "Näin se toimii",
       "headline": "Siirry itse tai kumppanin kanssa",
       "body": "Siirrä koodisi itse oppaiden ja tekoälytyökalujen avulla tai työskentele siirtokumppanin kanssa. Kummassakin tapauksessa kerro meille ennen mainnetia, niin autamme tiedottamaan lanseerauksestasi.",
       "diy": {
         "title": "Tee itse",
-        "body": "Siirrä koodisi EVM- ja Cosmos-kehittäjille suunnattujen oppaiden avulla ja anna koodausagentillesi ajantasainen Solana-tietämys Solana Developer MCP:n ja agenttitaitojen avulla.",
+        "body": "Siirrä koodisi EVM-, Cosmos- ja Starknet-kehittäjille suunnattujen oppaiden avulla ja anna koodausagentillesi ajantasainen Solana-tietämys Solana Developer MCP:n ja agenttitaitojen avulla.",
         "guides": "Valitse ketjusi",
         "mcp": "Solana Developer MCP",
         "skills": "Solana AI Agent Skills"
@@ -10894,6 +11169,11 @@
         "title": "Cosmos",
         "body": "Siirrä CosmWasm-sopimukset Solana-ohjelmiksi tai siirrä Cosmos SDK -sovellusketju pysäyttämällä se tai siltaamalla se IBC:n kautta.",
         "cta": "Katso Cosmos-oppaat"
+      },
+      "starknet": {
+        "title": "Starknet",
+        "body": "Siirrä Cairo-sopimukset Anchoriin ja yhdistä Starknet-tilit, yksityisyysominaisuudet ja kryptografia Solanan vastaaviin.",
+        "cta": "Näytä Starknet-oppaat"
       }
     },
     "partners": {
@@ -11036,7 +11316,7 @@
         },
         {
           "question": "Mitä ketjuja oppaat kattavat?",
-          "answer": "Ethereumin ja muut EVM-ketjut, CosmWasmin sekä Cosmos-sovellusketjut."
+          "answer": "Ethereumin ja muut EVM-ketjut, CosmWasmin, Cosmos-sovellusketjut sekä Starknetin."
         },
         {
           "question": "Sovellukseni käyttää upotetun lompakon palveluntarjoajaa. Toimiiko se Solanassa?",

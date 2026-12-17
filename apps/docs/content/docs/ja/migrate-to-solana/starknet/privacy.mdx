@@ -1,0 +1,250 @@
+---
+title: "Starknet のプライバシー機能と ZK 機能を Solana に移植する"
+sidebarTitle: "プライバシーと ZK"
+description: "Starknet 上の Tongo、STRK20、Garaga、STARK 証明を、Solana 上の Confidential Balances、シールドプール、Sunspot、Groth16 検証に対応付けます。"
+type: guide
+---
+
+Tongo、STRK20、Garaga にはそれぞれ Solana 上の対応物がありますが、隠す対象がまったく同じものはありません。このガイドでは、各オプションが何を明らかにするかを比較し、匿名転送の選択肢を整理したうえで、Sunspot を使って Noir 回路を移植します。
+
+## 概要 [#at-a-glance]
+
+Starknet で使っているツールに最も近い対応先を確認し、違いについては該当するセクションをお読みください。
+
+| Starknet | 隠す対象 | Solana |
+| --- | --- | --- |
+| [Tongo](#encrypted-balances) | 残高と金額 | Confidential Balances |
+| [STRK20](#shielded-pools) | プール内の送信者、受信者、金額 | シールドプール。何を隠す必要があるかによって選択が変わります。 |
+| [Shadow accounts](#shielded-pools) | ユーザーと DeFi アクティビティの関連性 | 直接の対応物はありません。後述の「プライベート DeFi」をご覧ください。 |
+| [Noir with Garaga](#noir) | 回路が非公開にするすべての情報 | Noir with Sunspot |
+| [オフチェーン Cairo 証明](#stark-proofs) | 何も隠しません。計算の正しさを証明するものです。 | Groth16 でラップした zkVM 証明 |
+
+## 暗号化された残高: Tongo から Confidential Balances へ [#encrypted-balances]
+
+これが最も近い対応です。Tongo と Solana の[機密転送](/developers/docs/tokens/extensions/confidential-transfer)は設計が共通しています。残高は ElGamal 暗号文で、ゼロ知識証明によって各転送が有効であることを示します。どちらも金額を隠しますが、関与するアカウントとトークンは公開されたままです。
+
+<Columns cols={2}>
+<Card title="Tongo">
+
+- ERC20 トークンごとのラッパーコントラクト。
+- 暗号化された残高は、別の Tongo キーで保持されます。
+- 証明はクライアントで生成されます。
+- 監査者と閲覧キーをサポートします。
+
+</Card>
+<Card title="Confidential Balances">
+
+- 発行者がミントの作成時に有効にする拡張機能。
+- 各 token account に ElGamal キーを設定します。
+- 証明はクライアントで生成され、ネイティブプログラムで検証されます。
+- ミントに監査者キーを設定すると、転送金額を復号できます。
+
+</Card>
+</Columns>
+
+<Steps>
+<Step title="入金">
+
+トークンを公開残高から保留中の機密残高に移します。
+
+</Step>
+<Step title="適用">
+
+保留中の残高を、利用可能な機密残高に適用します。
+
+</Step>
+<Step title="転送">
+
+暗号化した金額を、受信者の保留中の機密残高に送ります。
+
+</Step>
+<Step title="受け取った資金の適用">
+
+受信者が、保留中の残高を利用可能な機密残高に適用します。
+
+</Step>
+<Step title="出金">
+
+受信者が、利用可能な機密残高からトークンを公開残高に戻します。
+
+</Step>
+</Steps>
+
+<p className="sol-caption">Solana における機密残高のライフサイクル。</p>
+
+拡張機能はミントに設定されるため、既存のトークンに後から追加することはできません。[ミントを作成](/developers/docs/tokens/extensions/confidential-transfer/create-mint)する前に決めてください。発行者は[発行者ガイド](/developers/docs/tokens/extensions/confidential-transfer/issuer-guide)を、アプリは[統合ガイド](/developers/docs/tokens/extensions/confidential-transfer/integration-guide)をお読みください。
+
+## シールドプール: Solana 上の STRK20 [#shielded-pools]
+
+STRK20 は、プール内の転送について送信者、受信者、金額を隠します。Solana にはシールドプールがいくつかあり、隠す対象も、信頼する相手もそれぞれ異なります。このガイドの執筆時点では、STRK20 のすべての点に一致するものはありませんでした。アプリが何を隠す必要があるかに応じて選んでください。
+
+| オプション | 取引者を隠す | 金額を隠す | 統合前の確認事項 |
+| --- | --- | --- | --- |
+| [Privacy Rings: Default Ring](https://www.helius.dev/docs/privacy) | いいえ。送信者と受信者は公開されます。 | はい。アセットも隠します | 稼働中で、許可不要です。 |
+| [Privacy Rings: 匿名 Custom Rings](https://www.helius.dev/docs/privacy) | はい。リレイヤーがトランザクションを送信します。 | はい。アセットも隠します | 稼働しているかどうかは[セキュリティページ](https://www.helius.dev/docs/privacy/security)で確認してください。 |
+| [Umbra](https://docs.nimbusprivacy.xyz/) | はい。プール内では隠されます。ただし、受信者には送信者が見えます。 | はい。トークンも隠します | アクセスはチームが許可し、すべての転送に複数の証明者(attester)が共同で署名します。 |
+| [Privacy Cash](https://github.com/Privacy-Cash/privacy-cash) | 入金と出金の関連性を断ち切ります。 | いいえ。入金額と出金額は公開されます。 | プール内での転送はありません。入金が受け付けられているか確認してください。 |
+| [MagicBlock プライベート決済](https://docs.magicblock.gg/pages/ephemeral-spl-token/private-payments) | 受信者を関連付けにくくします。 | いいえ。金額は Solana 上で公開されます。 | 信頼実行環境(TEE)に依存するホスト型 API。 |
+
+<Warning>
+
+**トラストモデルを確認する**
+
+一部の選択肢はゼロ知識証明のみに依存します。共同署名する委員会や、信頼されたハードウェアを追加しているものもあります。いずれの場合も、入金と出金は公開されており、利用者が少ないプールではプライバシーが弱まります。各プロジェクトの監査結果を読み、誰がプールを一時停止やアップグレードでき、誰がデータを復号できるかを確認してください。
+
+</Warning>
+
+### 最も近い設計：Privacy Rings
+
+[Solana Privacy Rings](https://www.helius.dev/docs/privacy)はSTRK20と同じ設計です。プライベート残高はノートで表され、使用済みのノートはナリファイアを公開し、各ユーザーがビューイングキーを保持します。Custom Ringは独自のルール（許可リスト、凍結、監査人キーなど）を追加するプログラムで、匿名にすることもできます。
+
+<Columns cols={2}>
+<Card title="STRK20">
+
+- すべてのERC20トークンに対して1つのプールコントラクト。
+- 証明にはS-twoを使用し、シーケンサーが検証します。
+- ペイマスターが送信できるため、ユーザーのアドレスはオフチェーンに保たれます。
+
+</Card>
+<Card title="Privacy Rings">
+
+- SOL、SPLトークン、Token Extensionsトークン用の1つのプール。
+- 証明はGroth16で、Solanaプログラムが検証します。
+- デフォルトではRPCプロバイダーが証明を生成します。ローカルで証明することも可能です。
+
+</Card>
+</Columns>
+
+### シャドウアカウントに代わるプライベートDeFi
+
+STRK20のシャドウアカウントを使うと、ユーザーはメインアカウントと紐付けることなく、シールドされた資金からDeFiポジションを保有できます。Solanaには直接の同等機能はありません。最も近い選択肢は次のとおりです。
+
+- **シールド残高からスワップする。** Privacy Cashは一時的なウォレットに出金し、Jupiterでスワップして、その結果を再び入金します。
+- **プールを呼び出すプログラム。** Privacy Ringsでは、プログラムがCPI経由でプライベート残高を移動できます。[エスクローとスワップの例](https://github.com/helius-labs/zolana-examples)を参照してください。
+- **プライベートなプログラム状態。** [Arcium](https://docs.arcium.com)はマルチパーティ計算で暗号化されたデータを処理し、[MagicBlock Private Ephemeral Rollups](https://docs.magicblock.gg/pages/tools/tee/introduction)は信頼実行環境内でプログラムロジックを実行します。
+
+### 独自のプールを構築する
+
+どの選択肢も合わない場合でも、ランタイムにはシールドプールに必要な機能が揃っています。Groth16検証用のBN254システムコールと、Merkleツリー用のPoseidonシステムコールです。[Sunspot](#noir)でNoirの回路を記述するか、オープンソースの[Privacy Ringsプログラム](https://github.com/helius-labs/zolana)から始めてください。その場合、トラステッドセットアップ、監査、リレイヤー、そしてプールを真にプライベートにするのに十分なユーザーを集める作業は、すべて自分で担うことになります。
+
+## Noir回路：GaragaからSunspotへ [#noir]
+
+Noir回路はそのまま移植できます。変わるのは証明バックエンドとベリファイアです。SolanaのBN254システムコールによりGroth16証明をオンチェーンで安価に検証できるため、[Sunspot](https://github.com/reilabs/sunspot)はコンパイル済みの回路をGroth16に変換し、Solanaのベリファイアプログラムを生成します。
+
+<Columns cols={2}>
+<Card title="Garagaを使うStarknet">
+
+- BarretenbergがUltraHonk証明を生成します。
+- GaragaがCairoのベリファイアコントラクトを生成します。
+- Garagaが証明をヒント付きのcalldataとして整形します。
+- 回路ごとのトラステッドセットアップは不要です。
+
+</Card>
+<Card title="Sunspotを使うSolana">
+
+- Sunspotが数百バイトのGroth16証明を生成します。
+- Sunspotがデプロイ用のベリファイアプログラムを生成します。
+- あなたのプログラムがCPIでベリファイアを呼び出します。
+- 各回路にトラステッドセットアップが必要です。
+
+</Card>
+</Columns>
+
+```bash
+# Compile the circuit and solve a witness with Noir
+nargo compile
+nargo execute
+
+# Convert the circuit, then generate proving and verifying keys
+sunspot compile target/my_circuit.json
+sunspot setup target/my_circuit.ccs
+
+# Prove, then check the proof locally
+sunspot prove target/my_circuit.json target/my_circuit.gz \
+  target/my_circuit.ccs target/my_circuit.pk
+sunspot verify target/my_circuit.vk target/my_circuit.proof \
+  target/my_circuit.pw
+
+# Build the verifier program and deploy it
+sunspot deploy target/my_circuit.vk
+solana program deploy target/my_circuit.so
+```
+
+<Warning>
+
+**公開前に**
+
+`sunspot setup`は単一参加者によるトラステッドセットアップを実行しますが、本番環境では安全ではありません。代わりに、[トラステッドセットアップツール](https://github.com/reilabs/trusted-setup)でマルチパーティのセレモニーを実施してください。また、SunspotはNoirのバージョンを固定しているため、READMEを確認してください。[Noirの例](https://github.com/solana-foundation/noir-examples)では、CPI経由で証明を検証するプログラムを紹介しています。
+
+</Warning>
+
+## STARK証明と検証可能な計算 [#stark-proofs]
+
+ほとんどのStarknetアプリはSTARKを直接検証しません。たとえばCairoプログラムをオフチェーンで証明し、その結果をオンチェーンで確定するなど、自分のアプリが直接検証する場合、Solanaでのパターンは異なります。SolanaにはSTARK検証用のシステムコールがなく、生のSTARK証明はトランザクションに収まらないほど大きいためです。計算をzkVMで証明し、その証明をGroth16でラップして、オンチェーンで検証します。
+
+[Bonsol](https://docs.bonsol.org/)はこの流れをパッケージ化したものです。プログラムが実行をリクエストすると、プローバーがRISC Zero zkVMで実行し、Bonsolがラップされた証明をSolana上で検証します。そこでプログラムはその結果に基づいて処理を行えます。証明対象のロジックは、CairoからRustに書き直す必要があります。
+
+<Columns cols={2}>
+<Card title="groth16-solana" href="https://github.com/Lightprotocol/groth16-solana" arrow>
+
+circomまたはgnarkの回路によるGroth16証明を、独自のプログラム内で検証します。
+
+</Card>
+<Card title="システムコールリファレンス" href="/developers/docs/core/programs/syscall-reference" arrow>
+
+プログラムから利用できるBN254およびPoseidonのシステムコールを確認できます。
+
+</Card>
+</Columns>
+
+## 移植チェックリスト [#checklist]
+
+設計を確定する前に、以下を順に確認してください。
+
+- 現在アプリが秘匿している情報(金額、取引相手、アセット)を洗い出します。
+- 少なくとも同等の秘匿性を持つオプションを選び、そのトラストモデルを確認したうえで、差異があればユーザーに明示します。
+- ミントを作成する前に、Confidential Balances を採用するかどうかを決めます。
+- 各 Groth16 回路について、トラステッドセットアップセレモニーを計画します。
+- すべての回路とプログラムで、Pedersen と Stark フィールドの Poseidon を置き換えます。[ハッシュ](/developers/docs/migrate-to-solana/starknet/cryptography#hashes)を参照してください。
+- 監査人キーとビューイングキーを誰が保持するか、またそれらをどのように開示するかを決めます。
+- 回路とバリファイア連携の監査を受けます。
+
+## 次のステップ [#next-steps]
+
+<Columns cols={3}>
+<Card title="署名と暗号" href="/developers/docs/migrate-to-solana/starknet/cryptography">
+
+Starknet の署名、ハッシュ、曲線を置き換えます。
+
+</Card>
+<Card title="完全ガイド" href="/developers/docs/migrate-to-solana/starknet/complete-guide">
+
+コントラクト、アカウント、手数料、ツールを Solana に対応付けます。
+
+</Card>
+<Card title="コンフィデンシャル転送" href="/developers/docs/tokens/extensions/confidential-transfer" arrow>
+
+ミントを作成し、暗号化された転送を送信します。
+
+</Card>
+</Columns>
+
+## Solana でプライベートなアプリを構築する [#resources]
+
+<Columns cols={3}>
+<Card title="コンフィデンシャル転送" href="/developers/docs/tokens/extensions/confidential-transfer" arrow>
+
+残高が暗号化されたミントを作成し、コンフィデンシャル転送を送信します。
+
+</Card>
+<Card title="Solana Privacy Rings" href="https://www.helius.dev/docs/privacy" arrow>
+
+SOL とトークンを、残高が暗号化されたプールにシールドします。
+
+</Card>
+<Card title="Noir の例" href="https://github.com/solana-foundation/noir-examples" arrow>
+
+バリファイアプログラム付きの Noir 回路 3 つを Devnet で実行します。
+
+</Card>
+</Columns>

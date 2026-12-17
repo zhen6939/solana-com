@@ -339,6 +339,137 @@
       "news": "ニュース"
     }
   },
+  "tokenizedFund": {
+    "metadata": {
+      "title": "Solana上のトークン化マネー・マーケット・ファンド",
+      "description": "Solana上でトークン化されたマネー・マーケット・ファンドの仕組みをご紹介します。許可リスト、送金上限、タイムロック付きコンプライアンス操作、一時停止スイッチを、それぞれプログラムが強制します。その後、ブラウザー上でファンドを動かしてみましょう。",
+      "demoTitle": "トークン化ファンドのデモ",
+      "demoDescription": "ブラウザー上でトークン化マネー・マーケット・ファンドを動かしてみましょう。許可リスト、送金上限、タイムロック付きコンプライアンス操作、一時停止スイッチを、それぞれSolanaのプログラムが強制します。"
+    },
+    "hero": {
+      "eyebrow": "Solana上のトークン化マネー・マーケット・ファンド",
+      "title": "ファンドシェアをオンチェーンで。",
+      "titleAccent": "コンプライアンスをトークンに組み込む。",
+      "description": "誰がシェアを保有できるか、どれだけ移動できるか、誰が介入できるか。これらのルールは、トークン自身がすべての送金で強制します。",
+      "play": "ウォークスルーを再生",
+      "runDemo": "デモを実行"
+    },
+    "virtual": {
+      "eyebrow": "ファンドのウォークスルー",
+      "title": "ファンドシェアをローンチから一時停止まで追ってみましょう。",
+      "description": "このイラストはお使いのブラウザー内でのみ動作します。詳細なデモでは、同じ6つのステップをファンドの実際のプログラム上で実行し、途中で各ルールを破ろうとします。",
+      "fundLabel": "ファンド MMF",
+      "statusLabel": "仮想 · {status}",
+      "ready": "準備完了",
+      "complete": "完了",
+      "inProgress": "進行中",
+      "chooseStep": "ステップを選択",
+      "stepLabel": "ステップ {step}/{total}:{title}",
+      "stepCounter": "{current} / {total}",
+      "readyTitle": "ファンドをローンチする準備ができました",
+      "readyDescription": "ネットワーク接続やウォレットは不要です。",
+      "refused": "ルールをテスト済み：破ろうとした試みは {error} で拒否されます",
+      "start": "開始",
+      "replay": "もう一度再生",
+      "next": "次へ：ブラウザー上で、ファンドを実際のプログラムで動かします。",
+      "openDemo": "フルデモを開く",
+      "parties": {
+        "issuer": {
+          "name": "発行者",
+          "action": "ファンドを運営"
+        },
+        "checker": {
+          "name": "コンプライアンス確認者",
+          "action": "タイムロック付き操作を承認"
+        },
+        "investorA": {
+          "name": "投資家A",
+          "action": "200 MMFを申し込み"
+        },
+        "investorB": {
+          "name": "投資家B",
+          "action": "送金を受け取る"
+        }
+      },
+      "shares": {
+        "label": "ファンドシェア",
+        "title": "シェア",
+        "subtitle": "供給量",
+        "notLaunched": "未ローンチ",
+        "launched": "ローンチ済み、シェアはまだなし",
+        "live": "稼働中",
+        "paused": "一時停止中",
+        "treasury": "トレジャリー {amount}",
+        "foot": "5つの拡張機能を備えたToken-2022ミント：transfer hook、permanent delegate、デフォルトでフリーズ、一時停止可能、権限付きバーン。"
+      },
+      "cap": {
+        "label": "送金上限",
+        "title": "送金上限",
+        "none": "まだ送金はありません",
+        "refused": "上限を超える送金は拒否されました",
+        "reset": "24時間の遅延中にウィンドウがリセットされました",
+        "sent": "このウィンドウでの送信量",
+        "window": "1時間のウィンドウ",
+        "foot": "Token-2022は送金のたびにtransfer hookを呼び出します。permanent delegateによる強制送金は上限の対象外です。"
+      },
+      "steps": {
+        "launch": {
+          "title": "ファンドをローンチ",
+          "detail": "発行者が、5つの拡張機能を備えたシェアのミント、ロール、送金上限、許可リストを作成します。"
+        },
+        "onboard": {
+          "title": "投資家をオンボーディング",
+          "detail": "各ウォレットが許可リストに追加されます。そのtoken accountは最初はフリーズされており、ウォレットがリストに載っている場合にのみ解除されます。"
+        },
+        "subscribe": {
+          "title": "シェアを発行",
+          "detail": "発行者が投資家Aに200 MMFをミントします。オンボーディングされていないウォレットはシェアを受け取れません。"
+        },
+        "transfer": {
+          "title": "上限内での送金",
+          "detail": "投資家Aが投資家Bに60 MMFを送ります。同じ1時間内にさらに50を送ると、100 MMFの上限を超えます。"
+        },
+        "enforce": {
+          "title": "タイムロック付きコンプライアンス操作",
+          "detail": "発行者が投資家Aからトレジャリーへの120 MMFの移動を提案し、確認者が承認します。実行できるのは24時間の遅延後のみです。"
+        },
+        "pause": {
+          "title": "一時停止と再開",
+          "detail": "発行者がファンドを一時停止します。ファンドが再開されるまで、すべての送金、ミント、バーンが停止します。"
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "仕組み",
+      "token": {
+        "title": "ルールをトークンに持たせる",
+        "description": "シェアはToken-2022のミントです。その拡張機能は送金のたびに動作するため、シェアに触れるあらゆるウォレット、取引所、プログラムでルールが守られます。"
+      },
+      "onboarding": {
+        "title": "保有できる人を制限する",
+        "description": "token accountは最初はフリーズされています。ファンドの許可リストに載っているウォレットだけが解除できるため、オンボーディングされていない投資家にシェアが届くことはありません。"
+      },
+      "compliance": {
+        "title": "チェックを備えた管理を維持",
+        "description": "発行者はファンドを即座に一時停止できます。投資家のシェアの移動やバーンには、2人目の承認者と待機期間が必要です。"
+      }
+    },
+    "developers": {
+      "eyebrow": "開発者向け",
+      "title": "リファレンスプログラムからファンドを構築しましょう。",
+      "guideLabel": "トークン化ファンドガイド",
+      "openSource": "オープンソース",
+      "description": "2つのAnchorプログラムがシェアの発行と送金の計量を行い、許可リストにはToken ACLを併用します。Solana Enterprise Trainingによる学習用のリファレンスであり、監査は受けていません。",
+      "cta": "トークン化ファンドガイドを読む",
+      "github": "GitHubでソースを見る"
+    },
+    "cta": {
+      "eyebrow": "ブラウザー上で動作 · ウォレット不要",
+      "title": "すべてのルールを破ってみよう。プログラムが拒否する様子をご覧ください。",
+      "runDemo": "デモを実行",
+      "rwa": "Solana上のリアルワールドアセット"
+    }
+  },
   "dataDashboard": {
     "metadata": {
       "title": "Solanaデータ",
@@ -368,7 +499,17 @@
       "rpcTimeframeLabel": "時間枠",
       "providersLabel": "プロバイダー",
       "otherProviders": "その他",
-      "otherProvidersAriaLabel": "その他のプロバイダー"
+      "otherProvidersAriaLabel": "その他のプロバイダー",
+      "grpcRegionAriaLabel": "gRPCサブスクライバーのリージョン",
+      "grpcAllRegions": "すべてのリージョン",
+      "grpcCloudProviderLabel": "クラウドプロバイダー",
+      "grpcCloudProviderAriaLabel": "gRPCサブスクライバーのクラウドプロバイダー",
+      "grpcAllCloudProviders": "すべてのプロバイダー",
+      "grpcAllSlotStatuses": "すべてのslotステータス",
+      "grpcStreamAriaLabel": "gRPCストリーム",
+      "grpcStreamLabel": "ストリーム",
+      "grpcCommitmentAriaLabel": "gRPCコミットメント",
+      "grpcCommitmentLabel": "コミットメント"
     },
     "tabs": {
       "overview": {
@@ -406,6 +547,10 @@
         "label": "Txセンダー",
         "description": "Solanaトランザクション送信プロバイダー全体のトランザクション量、チップ、および手数料の経済性。",
         "clarification": "トランザクションは、選択した時間枠内でポジティブなチップを伴うアクティビティを表します。"
+      },
+      "grpc": {
+        "label": "gRPC",
+        "description": "Solana gRPCプロバイダーのストリーミング遅延、ミス率、ダウンタイムを、同じサブスクライバーホストから並べて計測しています。"
       }
     },
     "summaryAriaLabel": "{tab}の概要",
@@ -481,6 +626,85 @@
       "totalFees": "手数料合計 (SOL)",
       "medianTip": "チップの中央値 (lamports)",
       "medianFee": "手数料の中央値 (lamports)"
+    },
+    "grpcExperience": {
+      "overviewAriaLabel": "gRPCプロバイダーの概要",
+      "title": "プロバイダー概要",
+      "description": "遅延は、すべてのプロバイダーにわたる各イベントの最初の配信を基準に測定されます。表の行を選択すると、トレンドチャートに追加されます。",
+      "selectedCount": "{total}件中{selected}件のプロバイダーを選択中",
+      "loading": "読み込み中…",
+      "tableCaption": "選択したリージョンと時間枠のgRPCプロバイダーのレイテンシ",
+      "tableScope": "直近{timeframe} · レイテンシ（ms） · 低いほど良い",
+      "rankingNote": "デフォルトでは、プロバイダーをミス率、次に平均遅延の順で並べ替えます。列見出しを選択すると、その列のみで並べ替えます。",
+      "missRate": "ミス率",
+      "avgLag": "平均遅延",
+      "columns": {
+        "trend": "選択した時間枠における各時間バケットのP50遅延。空白は観測がないことを示します。",
+        "missRate": "最初のプロバイダーから5秒以内にプロバイダーが配信しなかった更新の割合：ミス ÷（配信済み + ミス）。遅れて配信された更新もミスとして数えます。プロバイダーの切断中に送信された更新は除外されます。これらの欠落は「再接続」に、障害に該当する場合は「ダウンタイム」にも反映されます。低いほど良い。",
+        "avg": "配信済みの各更新が、最初に配信したプロバイダーより平均して何ミリ秒遅れて到着したか。ミスした更新は含まれません。低いほど良い。",
+        "p50": "遅延の中央値：配信済み更新の半数が、最初のプロバイダーからこのミリ秒数以内に到着しました。低いほど良い。",
+        "p95": "配信済み更新の95%が、最初のプロバイダーからこのミリ秒数以内に到着しました。遅い配信がどれだけ遅れるかを示します。低いほど良い。",
+        "p99": "配信済み更新の99%が、最初のプロバイダーからこのミリ秒数以内に到着しました。これより遅かったのは100件中1件だけです。低いほど良い。",
+        "downtime": "選択した時間枠における障害時間の合計。選択したストリームとリージョン全体で合算しています。切断は、最初の再接続試行で切断から10秒以内にストリームが復旧した場合を除き、全時間が計上されます。このような短時間での復旧は再接続としてのみカウントされます。ベンチマーク自身のサブスクライバーによる中断は除外されます。",
+        "reconnects": "プロバイダーがストリームを切断した後に、再サブスクライブに成功した回数。初回接続と、ベンチマーク自身のサブスクライバーによる中断は除外されます。"
+      },
+      "missRateChartTitle": "ミス率の推移",
+      "missRateChartCaption": "低いほど良い",
+      "missRateChartDescription": "選択した各プロバイダーが各時間バケットでミスした更新の割合。更新は、最初のプロバイダーから5秒を超えて到着した場合、または到着しなかった場合にミスとなります。プロバイダーの切断中に送信された更新は除外され、空白は観測がないことを示します。",
+      "downtime": "ダウンタイム",
+      "reconnects": "再接続",
+      "trend": "P50トレンド",
+      "chartTitle": "{percentile}遅延と理想的なプロバイダーの比較",
+      "chartDescription": "各プロバイダーが、同じイベントの最初の配信より何ミリ秒遅れているか。平均またはパーセンタイルを選択して、選択したプロバイダーを比較します。",
+      "chartCaption": "低いほど良い · 0.0 = 最初に到着",
+      "percentileLabel": "チャートの指標",
+      "chartDetails": "チャートの詳細",
+      "uptime": "稼働時間",
+      "uptimeChartTitle": "稼働時間タイムライン",
+      "uptimeChartDescription": "緑のバケットはダウンタイムの記録がなく、赤のバケットは障害を含み、琥珀色のひし形は再接続を示し、グレーは観測がないことを示します。",
+      "uptimeObserved": "ダウンタイムの記録なし",
+      "uptimeOutage": "障害を記録",
+      "uptimeUnknown": "観測なし",
+      "uptimeReconnect": "再接続",
+      "uptimeReconnectCount": "{count, plural, other {#回の再接続}}",
+      "uptimeRecordedDowntime": "記録されたダウンタイム：{duration}（選択したストリームとリージョン全体の合算）。切断は、最初の再接続試行で切断から10秒以内にストリームが復旧した場合を除き、計上されます。",
+      "uptimeInspect": "バケットまたは再接続マーカーにカーソルを合わせるか選択すると、その時刻と詳細が表示されます。",
+      "reconnectEvent": "{provider} · {count, plural, other {#回の再接続}}",
+      "chartAriaLabel": "{region}の選択したプロバイダーの{percentile}ストリーミング遅延",
+      "emptyComparison": "表で1つ以上のプロバイダーを選択すると、そのレイテンシのトレンドが表示されます。",
+      "methodology": {
+        "title": "測定方法",
+        "purpose": "このベンチマークは、gRPCプロバイダーが同じSolanaの更新をどれだけ漏れなく、どれだけ速くストリーミングするかを比較します。",
+        "setup": {
+          "title": "同一のサブスクリプション",
+          "body": "各リージョンとクラウドのベンチマークホストが、同じストリームとコミットメントで、すべてのプロバイダーに同時にサブスクライブします。"
+        },
+        "slots": {
+          "title": "slotの更新",
+          "body": "各プロバイダーの単一のslotストリームは、すべてのステータスを送出します。シュレッドと実行の更新（FirstShredReceived、CreatedBank、Completed、Processed、Dead）はProcessedとして、ConfirmedとFinalizedはFinalizedとして集計されます。"
+        },
+        "lag": {
+          "title": "遅延",
+          "body": "最初のプロバイダーが同じ更新を配信してからのミリ秒数。最速のプロバイダーは0 msと記録されるため、遅延は相対値であり、ネットワークレイテンシではありません。"
+        },
+        "missRate": {
+          "title": "ミス率",
+          "body": "最初のプロバイダーから5秒以内にプロバイダーが配信しなかったアップデートの割合。遅れて配信された場合も未配信としてカウントされます。プロバイダーが切断されている間に送信されたアップデートは除外されます。"
+        },
+        "ranking": {
+          "title": "ランキング",
+          "body": "デフォルトでは、ミス率、次に平均ラグの順で並べ替えます。そのため、アップデートを取りこぼす高速なストリームは、すべてを配信するストリームより下位になります。"
+        },
+        "availability": {
+          "title": "ダウンタイムと再接続",
+          "body": "切断は、最初の再接続試行で切断から10秒以内にストリームが復旧した場合を除き、全期間がダウンタイムとしてカウントされます。こうした短時間の復旧は再接続としてのみカウントされます。"
+        },
+        "freshness": {
+          "title": "データの鮮度",
+          "body": "結果は1分単位で集計され、完了した分のみが公開されます。ダッシュボードは毎分更新されます。"
+        },
+        "limits": "数値はベンチマークホストのネットワーク経路を反映したものです。プロバイダーの比較にご利用いただくためのもので、ご自身のレイテンシーを予測するものではありません。"
+      }
     },
     "senderExperience": {
       "overviewAriaLabel": "トランザクション送信者プロバイダーの概要",
@@ -607,7 +831,8 @@
       "addRpcProvider": "RPCを追加する",
       "source": "データアグリゲーター",
       "backfillRequests": "バックフィルリクエスト",
-      "backfillCadence": "バックフィルは毎月1日にサポートされます。"
+      "backfillCadence": "バックフィルは毎月1日にサポートされます。",
+      "grpcRefreshCadence": "gRPCメトリクスは、完了した分のデータから毎分更新されます"
     },
     "errors": {
       "title": "データを利用できません",
@@ -757,7 +982,10 @@
         "title": "平均TPS"
       },
       "dex-volume": {
-        "title": "DEX ボリューム"
+        "title": "フィルター済み DEX ボリューム"
+      },
+      "unfiltered-dex-volume": {
+        "title": "フィルターなし DEX ボリューム"
       },
       "dex-transactions": {
         "title": "DEX トランザクション"
@@ -2482,10 +2710,10 @@
     },
     "products": {
       "metaTitle": "Solana製品",
-      "metaDescription": "Solana Developer Platform、Pay.sh、Solana Data、Tokens API、x402、Agent Registry、Skills、Actions and blinks、Solana Pay、Kora、RPCプロバイダー、ドキュメントをご覧ください。",
+      "metaDescription": "Solana Developer Platform、Pay.sh、Solana Data、Tokens API、x402、Agent Registry、Skills、Solana Pay、Kora、RPCプロバイダー、ドキュメントをご覧ください。",
       "eyebrow": "製品",
       "title": "構築のためのSolana製品とツールを探す",
-      "description": "Solana上での開発に向けたAPI、データ製品、エージェントツール、決済、トランザクションリンク、コマースツール、ドキュメントをご覧ください。",
+      "description": "Solana上での開発に向けたAPI、データ製品、エージェントツール、決済、コマースツール、ドキュメントをご覧ください。",
       "primaryCta": {
         "title": "Solana Developer Platform"
       },
@@ -2529,7 +2757,7 @@
           },
           {
             "title": "トランザクションレイヤー",
-            "description": "アクション、ブリンク、Solana Pay、Kora、トークンドキュメントが、ユーザー向けトランザクションフローの構築を支援します。"
+            "description": "Solana Pay、Kora、トークンドキュメントが、ユーザー向けトランザクションフローの構築を支援します。"
           }
         ]
       },
@@ -2572,10 +2800,10 @@
           ]
         },
         {
-          "eyebrow": "ユーザーアクション",
-          "title": "トランザクションリンクとチェックアウトフローを作成。",
-          "description": "ActionsとBlinksでトランザクションを共有可能にします。Solana PayとKoraがチェックアウトをサポートします。",
-          "cta": "アクションを見る",
+          "eyebrow": "決済",
+          "title": "チェックアウトと決済のフローを構築しましょう。",
+          "description": "Solana PayとKoraがチェックアウトとウェブ決済をサポートします。",
+          "cta": "Solana Payを見る",
           "links": [
             {
               "title": "Solana Pay"
@@ -2614,19 +2842,19 @@
       "sections": [
         {
           "title": "プラットフォームとツール",
-          "description": "金融API、エージェント、AIツール、トランザクションリンク向けの製品。",
+          "description": "金融API、エージェント、AIツール向けの製品。",
           "links": [
             {
-              "title": "Solana デベロッパープラットフォーム",
-              "description": "金融商品向けAPI。"
+              "title": "Solana Developer Platform",
+              "description": "金融プロダクト向けのAPI。"
             },
             {
               "title": "x402",
-              "description": "ウェブ向け決済リソースとエコシステムツール。"
+              "description": "ウェブ向けの決済リソースとエコシステムツール。"
             },
             {
               "title": "エージェントレジストリ",
-              "description": "AIエージェント向けのオンチェーンID・信頼性ツール。"
+              "description": "AIエージェント向けのオンチェーンIDと信頼のためのツール。"
             },
             {
               "title": "スキル",
@@ -2634,7 +2862,7 @@
             },
             {
               "title": "エージェントとAI",
-              "description": "AIツール、エージェントキット、サンプル集。"
+              "description": "AIツール、エージェントキット、サンプル。"
             }
           ]
         },
@@ -4655,7 +4883,7 @@
       },
       "oneClickCommerce": {
         "headline": "ワンクリックコマース",
-        "body": "<p>オンラインでもオフラインでも、新しい形のコマースにアクセスできます。Solanaウォレットは、サードパーティアプリを介さずに、QRコードやリンクを通じてワンクリックでのやり取りを可能にします。</p>\n<ul>\n  <li><a href=\"/developers/docs/tools/solana-pay\" rel=\"noopener noreferrer\" target=\"_blank\">Solana Pay</a>は、即時取引、ほぼゼロの手数料、そしてShopifyを通じて世界中の何百万もの加盟店と消費者へのアクセスを提供するオープンペイメントフレームワークです。</li>\n  <li><a href=\"https://solana.com/solutions/actions\" rel=\"noopener noreferrer\" target=\"_blank\">Solana ActionsとBlinks</a>を使用すると、あらゆるオンチェーン取引をインターネット上のどこでも共有できるリンクに変換できます。&nbsp;</li>\n</ul>\n<p><br /></p>\n"
+        "body": "<p>オンラインでもオフラインでも、新しい形のコマースにアクセスできます。Solanaウォレットは、サードパーティアプリを介さずに、QRコードやリンクを通じてワンクリックでのやり取りを可能にします。</p>\n<ul>\n  <li><a href=\"/developers/docs/tools/solana-pay\" rel=\"noopener noreferrer\" target=\"_blank\">Solana Pay</a>は、即時取引、ほぼゼロの手数料、そしてShopifyを通じて世界中の何百万もの加盟店と消費者へのアクセスを提供するオープンペイメントフレームワークです。</li>\n</ul>\n<p><br /></p>\n"
       },
       "feelessTransactions": {
         "headline": "手数料無料の取引",
@@ -7110,6 +7338,10 @@
         "title": "Treasuries and funds",
         "description": "BUIDL, BENJI, WisdomTree funds, Libre/Hamilton Lane, Etherfuse Stablebonds, and Apollo ACRED are stronger issuance and AUM examples than 24h flow examples."
       },
+      "moneyMarketFunds": {
+        "title": "マネー・マーケット・ファンド",
+        "description": "トークン化されたマネー・マーケット・ファンドが、許可リスト、送金上限、タイムロック付きのコンプライアンスアクション、一時停止スイッチといった独自のルールをどのように適用するかをご覧ください。その後、ブラウザー上でファンドを実行できます。"
+      },
       "marketData": {
         "title": "Asset-level market data",
         "description": "Asset-level discovery resolves canonical assets, variants, ranked markets, charts, and risk context across Solana's expanding RWA universe."
@@ -9121,8 +9353,8 @@
   },
   "index": {
     "meta": {
-      "title": "地球上のあらゆる資産のための資本市場",
-      "description": "Solanaは、インターネット資本市場、決済、暗号アプリケーションを支える高性能ネットワークです。高速。分散型。スケーラブル。エネルギー効率に優れています。Solanaは毎秒数千のトランザクションを処理できます。"
+      "title": "Solana | 決済と資本市場のためのブロックチェーン",
+      "description": "Solanaは、決済、トレード、トークン化資産のためのパブリックブロックチェーンです。エコシステムを探索し、ウォレットを見つけ、開発者向けドキュメントでアプリを構築しましょう。"
     },
     "hero": {
       "title": "地球上のあらゆる資産のための\n<light>資本市場。</light>",
@@ -10847,7 +11079,7 @@
   "developers-migrate-hub": {
     "meta": {
       "seoTitle": "Solanaへの移行:ガイド、パートナー、助成金",
-      "seoDescription": "移行ガイド、エコシステムパートナー、技術移行助成金を活用して、EthereumやCosmosなどのチェーンからSolanaへプロジェクトを移行しましょう。"
+      "seoDescription": "移行ガイド、エコシステムパートナー、技術移行助成金を活用して、Ethereum、Cosmos、Starknetなどのチェーンからプロジェクトを Solanaへ移行しましょう。"
     },
     "hero": {
       "eyebrow": "Solanaへの移行",
@@ -10857,13 +11089,56 @@
       "startMigrating": "移行を開始",
       "getMatched": "ローンチについて教える"
     },
+    "why": {
+      "eyebrow": "Solanaを選ぶ理由",
+      "headline": "チームがSolanaに移行する理由",
+      "body": "トークン、ユーザー、流動性を、ブリッジなしで1つのネットワークに。",
+      "stats": {
+        "dexVolume": "過去12か月のスポットDEX取引量",
+        "stablecoinSupply": "流通中のステーブルコイン",
+        "tokenizedAssets": "トークン化された現実資産",
+        "dailySigners": "デイリーアクティブ署名者数（30日平均）"
+      },
+      "reasons": {
+        "liquidity": {
+          "title": "初日から流動性を確保",
+          "body": "アグリゲーターが主要なDEXすべてにわたって取引をルーティングするため、トークンはローンチ時から取引できます。",
+          "link": "DeFiデータを見る"
+        },
+        "oneNetwork": {
+          "title": "1つのネットワーク、ブリッジ不要",
+          "body": "プログラムは1つのステートを共有し、1回のトランザクション内で相互に呼び出し合います。",
+          "link": "プログラム同士の呼び出し方法"
+        },
+        "community": {
+          "title": "進化し続けるコミュニティ",
+          "body": "コアチームとビルダーがネットワークを改善し続けています。2026年には、200msブロック、ブロック容量66%増、4KBトランザクションが実現しました。",
+          "link": "お住まいの地域のコミュニティを探す"
+        },
+        "postQuantum": {
+          "title": "ポスト量子への備え",
+          "body": "ポスト量子ボールトはすでにメインネットで資金を保護しています。コア開発者は、2027年3月31日までにプロトコル全体でポスト量子の資産セキュリティの実現を目指しています。",
+          "link": "ロードマップを読む"
+        },
+        "performance": {
+          "title": "高速ブロック、稼働率100%",
+          "body": "2024年2月以来稼働率100%を維持しており、Alpenglowは150msのファイナリティを目指しています。",
+          "link": "Alpenglowについて読む"
+        },
+        "clients": {
+          "title": "設計段階から分散化",
+          "body": "世界中の数百のvalidatorが、AgaveやFiredancerをはじめとする複数の独立したクライアントを運用しており、1つのバグでネットワークが停止するリスクを低減します。",
+          "link": "validatorを見る"
+        }
+      }
+    },
     "howItWorks": {
       "eyebrow": "仕組み",
       "headline": "自分で移行するか、パートナーと一緒に移行するか",
       "body": "ガイドとAIツールを使って自分でコードを移植することも、移行パートナーと協力して進めることもできます。どちらの場合も、メインネットの前にお知らせいただければ、ローンチの告知をお手伝いします。",
       "diy": {
         "title": "自分で行う",
-        "body": "EVMおよびCosmos開発者向けのガイドでコードを移植し、Solana Developer MCPとエージェントスキルで、コーディングエージェントに最新のSolanaの知識を与えましょう。",
+        "body": "EVM、Cosmos、Starknet開発者向けのガイドでコードを移植し、Solana Developer MCPとエージェントスキルで、コーディングエージェントに最新のSolanaの知識を与えましょう。",
         "guides": "チェーンを選択",
         "mcp": "Solana Developer MCP",
         "skills": "Solana AI Agent Skills"
@@ -10894,6 +11169,11 @@
         "title": "Cosmos",
         "body": "CosmWasmコントラクトをSolanaのプログラムに移植するか、Cosmos SDKのアプリチェーンを停止、またはIBC経由でブリッジして移行します。",
         "cta": "Cosmosガイドを見る"
+      },
+      "starknet": {
+        "title": "Starknet",
+        "body": "CairoコントラクトをAnchorに移植し、Starknetのアカウント、プライバシー機能、暗号技術をSolanaに対応づけます。",
+        "cta": "Starknetガイドを表示"
       }
     },
     "partners": {
@@ -11036,7 +11316,7 @@
         },
         {
           "question": "ガイドはどのチェーンを対象としていますか?",
-          "answer": "Ethereumとその他のEVMチェーン、CosmWasm、Cosmosのアプリチェーンです。"
+          "answer": "Ethereumとその他のEVMチェーン、CosmWasm、Cosmosのアプリチェーン、そしてStarknetです。"
         },
         {
           "question": "アプリで埋め込みウォレットプロバイダーを使用しています。Solanaでも動作しますか?",
